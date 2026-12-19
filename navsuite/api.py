@@ -8,7 +8,7 @@ import re
 from .exports import waypoints_csv, waypoints_gpx
 from .service import compute
 
-_KINDS = {"csv", "gpx"}
+_KINDS = {"csv", "csv-excel", "gpx"}
 
 
 def _filename_part(name, fallback):
@@ -34,8 +34,11 @@ class Api:
             return {"ok": False, "error": str(e)}
         dep = (dep_name or "").strip() or "Departure"
         arr = (arr_name or "").strip() or "Arrival"
-        text = waypoints_csv(rows) if kind == "csv" else waypoints_gpx(rows, dep, arr)
-        path = self._ask_path(f"{_filename_part(dep, 'Departure')}_to_{_filename_part(arr, 'Arrival')}.{kind}")
+        if kind == "gpx":
+            text, suffix, ext = waypoints_gpx(rows, dep, arr), "", "gpx"
+        else:
+            text, suffix, ext = waypoints_csv(rows, excel=kind == "csv-excel"), ("_Excel" if kind == "csv-excel" else ""), "csv"
+        path = self._ask_path(f"{_filename_part(dep, 'Departure')}_to_{_filename_part(arr, 'Arrival')}{suffix}.{ext}")
         if not path:
             return {"ok": True, "cancelled": True}
         try:

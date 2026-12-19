@@ -82,7 +82,10 @@ html.night .scope .land{fill:#2a1612}
 .card.res>[data-result=course]>div,.card.res>[data-result=arrive]>div{flex:1;display:flex!important;flex-direction:column;gap:18px}
 .card.res>[data-result=course] .note,.card.res>[data-result=arrive] .note{margin-top:auto}
 .exports.top:not([hidden]){display:flex;position:absolute;top:24px;right:26px;gap:10px}
-.exports.top .ghost{padding:10px 20px;font-size:14px;white-space:nowrap}
+.exports.top{align-items:center;gap:8px}
+.exports.top .cap{position:absolute;top:-17px;right:4px;font-size:12px;color:var(--ink-soft)}
+.exports.top .ghost{padding:9px 16px;font-size:14px;white-space:nowrap}
+@media (max-width:1250px){.exports.top:not([hidden]){position:static;order:1;margin:4px 0 12px}.exports.top .cap{position:static;margin-right:4px}.gcbottom{order:2;margin-top:0}}
 .gcbottom{flex:1;display:grid;grid-template-columns:1fr;gap:0;align-items:end;margin-top:-14px;min-height:170px}
 .gcbottom .tw{position:relative;align-self:stretch}
 .gcbottom [data-wp]{position:absolute;inset:0}
@@ -211,7 +214,7 @@ html.night .errline{color:#ff9c8c}html.night .errline::before{background:#ff9c8c
     <div class="card"><div data-for="course" data-form="course"></div><div data-for="arrive" data-form="arrive"></div><div data-for="gc" data-form="gc"></div></div>
     <div class="card res"><div data-for="course" data-result="course"></div><div data-for="arrive" data-result="arrive"></div><div data-for="gc" data-result="gc"></div>
       <div class="gcbottom" data-for="gc"><div class="tw"><div data-wp id="src"></div></div></div>
-      <div class="exports top" data-for="gc"><button class="ghost" type="button" data-export="csv">Export CSV</button><button class="ghost" type="button" data-export="gpx">Export GPX</button></div></div>
+      <div class="exports top" data-for="gc"><span class="cap">Export</span><button class="ghost" type="button" data-export="csv" aria-label="Export CSV" title="CSV: comma-separated, dot decimals. For programs and GIS tools.">CSV</button><button class="ghost" type="button" data-export="csv-excel" aria-label="Export CSV for Excel" title="Excel: semicolons and decimal commas. Opens correctly in Excel with Portuguese regional settings.">Excel</button><button class="ghost" type="button" data-export="gpx" aria-label="Export GPX" title="GPX route for chartplotters and navigation apps.">GPX</button></div></div>
   </section>
   <div class="foot"><span>Rhumb line and great circle on the WGS84 ellipsoid.</span><a href="about.html">About</a></div>
 </div>
