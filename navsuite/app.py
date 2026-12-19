@@ -5,9 +5,10 @@ from pathlib import Path
 
 import webview
 
+from . import __version__
 from .api import Api
 
-_TITLE = "Navigation Suite"
+_TITLE = f"Navigation Suite {__version__}"
 
 
 def web_dir():

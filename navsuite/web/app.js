@@ -117,16 +117,44 @@ const vp=()=>mkP(view,FW,FH);
 let planeView={...DEF};
 const clampView=()=>{view.k=Math.max(KMIN,Math.min(KMAX,view.k));view.cy=Math.max(-175,Math.min(175,view.cy));view.cx=Math.max(-180,Math.min(180,view.cx))};
 function zoomAt(f,sx,sy){const P=vp(),q=P.inv(sx,sy),m=mm(q.lat);view.k*=f;clampView();view.cx=q.lon-(sx-FW/2)/view.k;view.cy=m+(sy-FH/2)/view.k;clampView();drawMaps()}
-function fitFor(W,H){
+/* Map controls (compass, zoom buttons, placement chips) sit on top of the chart. Fitting a route
+   keeps both pins and their name labels out from under them. Sizes are in chart units (1000 x 520). */
+const labelW=name=>(name||'').length*8.6+18;           // rough width of a pin label
+const pinNames=()=>({dep:state.depName||'Departure',arr:state.arrName||'Arrival'});
+function controlRects(){
+  const r=ovF&&ovF.getBoundingClientRect();if(!r||!r.width)return[];
+  const u=FW/r.width;
+  return['.rosecard','.zoomctl','.mapbar'].map(s=>$(s)).filter(e=>e&&e.offsetParent).map(e=>{const b=e.getBoundingClientRect();
+    return{x0:(b.left-r.left)*u,y0:(b.top-r.top)*u,x1:(b.right-r.left)*u,y1:(b.bottom-r.top)*u}});
+}
+function mapInsets(){
+  const rs=controlRects(),side=rs.filter(c=>c.x0>FW/2),bar=rs.filter(c=>c.x0<=FW/2);
+  return{l:24,t:bar.length?Math.max(...bar.map(c=>c.y1))+12:24,r:side.length?FW-Math.min(...side.map(c=>c.x0))+16:24,b:56};
+}
+function fitFor(W,H,ins){
   const pts=[state.dep,state.arr,...(dv.path?[dv.path[32]]:[])];
   const lons=pts.map(p=>p.lon),ms=pts.map(p=>mm(p.lat));
   const sx=Math.max(Math.max(...lons)-Math.min(...lons),0.3),sy=Math.max(Math.max(...ms)-Math.min(...ms),0.3);
-  return{k:Math.max(KMIN,Math.min(KMAX,Math.min(W/(sx*1.5),H/(sy*1.5)))),cx:(Math.max(...lons)+Math.min(...lons))/2,cy:(Math.max(...ms)+Math.min(...ms))/2};
+  const cx=(Math.max(...lons)+Math.min(...lons))/2,cy=(Math.max(...ms)+Math.min(...ms))/2;
+  if(ins){
+    const n=pinNames(),eastward=state.arr.lon>=state.dep.lon;      // labels sit on the side away from the route
+    const l=14+labelW(eastward?n.dep:n.arr),r=ins.r+14+labelW(eastward?n.arr:n.dep)-16,t=ins.t,b=ins.b;   // east pin's label sits between it and the controls
+    const wu=W-l-r,hu=H-t-b;
+    if(wu>60&&hu>60){
+      const k=Math.max(KMIN,Math.min(KMAX,Math.min(wu/(sx/0.92),hu/(sy/0.92))));
+      return{k,cx:cx-((l+wu/2)-W/2)/k,cy:cy+((t+hu/2)-H/2)/k};
+    }
+  }
+  return{k:Math.max(KMIN,Math.min(KMAX,Math.min(W/(sx*1.5),H/(sy*1.5)))),cx,cy};
 }
-function fitRoute(){view=fitFor(FW,FH);clampView()}
-function autoFit(){if(noFit)return;const P=vp();
-  const out=p=>{const x=P.X(p.lon),y=P.Y(p.lat);return x<14||x>FW-14||y<14||y>FH-14};
-  if(out(state.dep)||out(state.arr))fitRoute()}
+function fitRoute(){view=fitFor(FW,FH,mapInsets());clampView()}
+function autoFit(){if(noFit)return;const P=vp(),cr=controlRects(),pad=14,n=pinNames();
+  const hidden=(x0,y0,x1,y1)=>x0<pad||x1>FW-pad||y0<pad||y1>FH-pad||cr.some(c=>x0<c.x1+4&&x1>c.x0-4&&y0<c.y1+4&&y1>c.y0-4);
+  const eastward=state.arr.lon>=state.dep.lon;
+  const bad=(p,name,side)=>{const x=P.X(p.lon),y=P.Y(p.lat),w=labelW(name);
+    return hidden(x-10,y-10,x+10,y+10)||hidden(side<0?x-14-w:x+14,y-12,side<0?x-14:x+14+w,y+12)};
+  if(bad(state.dep,n.dep,eastward?-1:1)||bad(state.arr,n.arr,eastward?1:-1))fitRoute()}
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{autoFit();drawMaps()},150)});
 const lonName=v=>v<0?'W':'E',latName=v=>v<0?'S':'N';
 function gratLabel(v,step,hem){const a=Math.abs(v);if(step>=1)return `${Math.round(a)}°${hem}`;const t=Math.round(a*600)/10,d=Math.floor(t/60+1e-9),m=Math.round((t-d*60)*10)/10;return `${d}°${String(m%1?m.toFixed(1):m).padStart(2,'0')}′${hem}`}
 const STEPS=[1/60,2/60,5/60,10/60,0.5,1,2,5,10,20,30];
