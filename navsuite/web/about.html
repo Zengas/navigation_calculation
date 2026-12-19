@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About · Navigation Suite</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="futuro.css"><link rel="stylesheet" href="page18.css">
+<script>try{if(localStorage.getItem('navsuite-night')==='1')document.documentElement.classList.add('night')}catch(_){}</script>
+</head><body>
+<div class="wrap">
+  <header class="hd"><div class="brand"><h1><a href="index.html">Navigation suite</a></h1></div>
+    <nav class="modes" aria-label="Pages"><a href="index.html">Calculators</a><a href="math.html">Math used</a><a class="on" href="about.html" aria-current="page">About</a></nav>
+    <div class="tools"><span class="muted">WGS84</span><button class="theme" type="button">Night mode</button><a class="theme" href="index.html">Calculator</a></div></header>
+
+  <section class="intro"><h2>About this project</h2>
+    <p>A set of navigation calculators, built to understand offshore navigation by doing the calculations, not only reading about them.</p></section>
+
+  <div class="agrid">
+    <section class="card wide"><h3>Why it was built</h3>
+      <p>I made this while studying for the Portuguese <i>Patrão de Alto Mar</i> (Ocean Skipper) license, the highest recreational boating license in Portugal. The course asks you to work out courses, distances and positions by hand. Writing the calculations as a program was my way of checking that I understood them.</p></section>
+    <section class="card"><h3>What it does</h3>
+      <ul>
+        <li>Finds the course and distance between two positions along a rhumb line, a line of constant bearing.</li>
+        <li>Finds where you arrive, given a starting position, a course and a distance.</li>
+        <li>Finds the great circle, the shortest route between two positions, and splits it into waypoints you can export.</li>
+      </ul></section>
+    <section class="card"><h3>How accurate it is</h3>
+      <p>All results use the WGS84 ellipsoid, the same model of the earth that GPS uses. The page called <a href="math.html">Math used</a> shows every formula behind the numbers, with a worked example.</p>
+      <h3 style="margin-top:20px">Please check your work</h3>
+      <p>This is a learning and planning aid. It does not replace charts, a proper navigation system, or your own judgement on the water. Check important results against a second source.</p></section>
+  </div>
+  <p class="sig">Developed by Ricardo Carvalho. Version 2.</p>
+  <div class="foot"><span>Rhumb line and great circle on the WGS84 ellipsoid.</span><a href="index.html">Back to the calculator</a></div>
+</div>
+<script>
+(function(){const k='navsuite-night',r=document.documentElement,b=document.querySelector('button.theme');
+const set=()=>b.textContent=r.classList.contains('night')?'Day chart':'Night mode';set();
+b.addEventListener('click',()=>{r.classList.toggle('night');try{localStorage.setItem(k,r.classList.contains('night')?'1':'0')}catch(_){}set()})})();
+</script>
+</body></html>

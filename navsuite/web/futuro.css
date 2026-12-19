@@ -1,0 +1,6 @@
+/* Neutralises the italic serif lettering of the paper-chart look for the
+   futuristic mockups: upright type, no faux italics on technical faces. */
+.coord legend,.note,.chart .lab,.chart .place,table.wp td:first-child,.back,.about{font-style:normal}
+.chart .place{font-weight:600}
+.coord legend{font-size:14px;letter-spacing:.02em}
+table.wp td:first-child{color:var(--ink-soft)}

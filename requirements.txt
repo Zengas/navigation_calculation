@@ -1,0 +1,2 @@
+geographiclib>=2.0
+pywebview>=6.0
