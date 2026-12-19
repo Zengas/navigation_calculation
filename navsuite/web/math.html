@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math used · Navigation Suite</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="futuro.css"><link rel="stylesheet" href="page18.css">
+<script>try{if(localStorage.getItem('navsuite-night')==='1')document.documentElement.classList.add('night')}catch(_){}</script>
+</head><body>
+<div class="wrap">
+  <header class="hd"><div class="brand"><h1><a href="index.html">Navigation suite</a></h1></div>
+    <nav class="modes" aria-label="Pages"><a href="index.html">Calculators</a><a class="on" href="math.html" aria-current="page">Math used</a><a href="about.html">About</a></nav>
+    <div class="tools"><span class="muted">WGS84</span><button class="theme" type="button">Night mode</button><a class="theme" href="index.html">Calculator</a></div></header>
+
+  <section class="intro"><h2>Math used</h2>
+    <p>Every number in the calculators comes from the formulas below. They run on the WGS84 ellipsoid, the earth model GPS uses, not on a perfect sphere.</p></section>
+
+  <div class="mgrid">
+    <nav class="card toc" aria-label="On this page"><b>On this page</b><a href="#model">The earth model</a><a href="#coords">Coordinates</a><a href="#rhumb">Rhumb line</a><a href="#direct">Arrival point</a><a href="#gc">Great circle</a><a href="#extras">Time and reciprocal</a><a href="#example">Worked example</a></nav>
+
+    <div class="sections">
+      <section class="card" id="model"><h3>The earth model</h3>
+        <p>The earth is slightly flattened: wider at the equator than pole to pole. WGS84 describes it with two fixed numbers, and everything else follows from them.</p>
+        <table class="k"><thead><tr><th>Symbol</th><th>Meaning</th><th>Value</th></tr></thead><tbody>
+        <tr><td><i>a</i></td><td>Equatorial radius</td><td>6 378 137 m</td></tr>
+        <tr><td><i>f</i></td><td>Flattening</td><td>1 / 298.257223563</td></tr>
+        <tr><td><i>e</i>²</td><td>Eccentricity squared</td><td><i>f</i>(2 − <i>f</i>)</td></tr>
+        <tr><td>1 NM</td><td>Nautical mile</td><td>1852 m (exactly)</td></tr></tbody></table></section>
+
+      <section class="card" id="coords"><h3>Coordinates</h3>
+        <p>You enter positions as degrees and decimal minutes, or paste them in other common formats. Calculations need decimal degrees, so:</p>
+        <div class="f"><i>φ</i> = degrees + minutes / 60 &nbsp;&nbsp; (negative for S and W)</div>
+        <p>Latitude <i>φ</i> must be between 0° and 90°, longitude <i>λ</i> between 0° and 180°, minutes below 60, and at the limit (90° or 180°) minutes must be 0. Results are turned back into degrees and minutes for display.</p></section>
+
+      <section class="card" id="rhumb"><h3>Rhumb line: course and distance</h3>
+        <p>A rhumb line crosses every meridian at the same angle, so you steer one constant course. Charts in the Mercator projection show it as a straight line, which is why navigators use it.</p>
+        <h4>Step 1. Stretch latitude the way a Mercator chart does</h4>
+        <div class="f"><i>ψ</i>(<i>φ</i>) = ln tan(π/4 + <i>φ</i>/2) − <i>e</i> · artanh(<i>e</i> sin <i>φ</i>)</div>
+        <p><i>ψ</i> is the isometric latitude. The second term corrects for the ellipsoid. On a sphere it would be zero.</p>
+        <h4>Step 2. Differences between the two points</h4>
+        <div class="f">Δ<i>ψ</i> = <i>ψ</i><sub>2</sub> − <i>ψ</i><sub>1</sub> &nbsp;&nbsp;&nbsp; Δ<i>λ</i> = <i>λ</i><sub>2</sub> − <i>λ</i><sub>1</sub></div>
+        <p>Δ<i>λ</i> is wrapped into the range −180° to +180°, so a route across the 180° meridian takes the short way round.</p>
+        <h4>Step 3. Course</h4>
+        <div class="f"><i>α</i> = atan2(Δ<i>λ</i>, Δ<i>ψ</i>) &nbsp;&nbsp; (0° to 360°, clockwise from north)</div>
+        <h4>Step 4. Distance</h4>
+        <p>Distance along a meridian is not simply radius times angle on an ellipsoid. It is the meridian arc length:</p>
+        <div class="f"><i>M</i>(<i>φ</i>) = ∫ <i>a</i>(1 − <i>e</i>²) / (1 − <i>e</i>² sin²<i>φ</i>)<sup>3/2</sup> d<i>φ</i></div>
+        <div class="f"><i>s</i> = | <i>M</i>(<i>φ</i><sub>2</sub>) − <i>M</i>(<i>φ</i><sub>1</sub>) | / | cos <i>α</i> |</div>
+        <p>When the course is due east or west, cos <i>α</i> is zero and the route follows a parallel of latitude, so the distance is the length of that parallel instead:</p>
+        <div class="f"><i>s</i> = | Δ<i>λ</i> | · <i>a</i> cos <i>φ</i> / √(1 − <i>e</i>² sin²<i>φ</i>)</div>
+        <p>The first version of this app used <i>a</i> · Δ<i>φ</i> / |cos <i>α</i> |, which treats the earth as a sphere of equatorial radius. On the example below that gives 1043.4 NM, which is 2.7 NM too long.</p></section>
+
+      <section class="card" id="direct"><h3>Arrival point: from course and distance</h3>
+        <p>This runs the rhumb line the other way. You give a start position, a course <i>α</i> and a distance <i>s</i>.</p>
+        <div class="f">Δ<i>M</i> = <i>s</i> cos <i>α</i> &nbsp;→&nbsp; <i>M</i>(<i>φ</i><sub>2</sub>) = <i>M</i>(<i>φ</i><sub>1</sub>) + Δ<i>M</i></div>
+        <p>The new latitude <i>φ</i><sub>2</sub> is found by solving that equation for <i>φ</i>, repeating a Newton step until it stops changing. Then:</p>
+        <div class="f">Δ<i>λ</i> = tan <i>α</i> · (<i>ψ</i><sub>2</sub> − <i>ψ</i><sub>1</sub>) &nbsp;&nbsp;&nbsp; <i>λ</i><sub>2</sub> = <i>λ</i><sub>1</sub> + Δ<i>λ</i></div>
+        <p>For a due east or west course, Δ<i>λ</i> = <i>s</i> sin <i>α</i> / (<i>a</i> cos <i>φ</i> / √(1 − <i>e</i>² sin²<i>φ</i>)). If the route would pass a pole, the latitude is stopped at ±90°. The longitude is wrapped into −180° to +180°.</p></section>
+
+      <section class="card" id="gc"><h3>Great circle: the shortest route</h3>
+        <p>The shortest path on the ellipsoid is called a geodesic. It does not have a simple closed formula. The app uses GeographicLib, Charles Karney's method, which solves it to within nanometres. It returns three things for two positions: the distance and the course at the start and at the end.</p>
+        <p>The course changes along a great circle, so you get an initial course and a final course. They differ by the amount the route turns.</p>
+        <h4>Waypoints</h4>
+        <p>For <i>n</i> legs, the total distance <i>s</i> is cut into equal parts. For each point <i>i</i> from 0 to <i>n</i>, the app starts from the departure position, heads out on the initial course and goes <i>i</i> · <i>s</i> / <i>n</i> along the geodesic. That gives the position and the course at that point. The Run column is the distance from the start.</p>
+        <h4>Comparing with the rhumb line</h4>
+        <div class="f">Saving = <i>s</i><sub>rhumb</sub> − <i>s</i><sub>great circle</sub></div>
+        <p>The rhumb line is never shorter. The gap grows with distance and with how far the route runs toward the poles.</p></section>
+
+      <section class="card" id="extras"><h3>Time and reciprocal course</h3>
+        <div class="f">Time = <i>s</i> / speed &nbsp;&nbsp; (distance in NM, speed in knots, result in hours)</div>
+        <p>The result is shown as hours and minutes, rounded to the nearest minute.</p>
+        <div class="f">Reciprocal course = (<i>α</i> + 180°) mod 360°</div>
+        <p>This is the course for the return leg along the same rhumb line.</p></section>
+
+      <section class="card" id="example"><h3>Worked example: Aveiro to Santa Cruz das Flores</h3>
+        <div class="ex">
+          <p>Aveiro 40°38.4′ N 008°39.0′ W &nbsp;to&nbsp; Santa Cruz das Flores 39°27.3′ N 031°11.1′ W</p>
+          <h4>Coordinates</h4>
+          <p><i>φ</i><sub>1</sub> = 40 + 38.4/60 = 40.6400°, &nbsp; <i>φ</i><sub>2</sub> = 39 + 27.3/60 = 39.4550°, &nbsp; Δ<i>λ</i> = −22.5350° = −0.393310 rad</p>
+          <h4>Rhumb line</h4>
+          <p><i>ψ</i><sub>1</sub> = 0.773196, &nbsp; <i>ψ</i><sub>2</sub> = 0.746284, &nbsp; Δ<i>ψ</i> = −0.026912</p>
+          <p><i>α</i> = atan2(−0.393310, −0.026912) = <b>266.09°</b></p>
+          <p><i>M</i>(<i>φ</i><sub>1</sub>) = 4 500 595 m, &nbsp; <i>M</i>(<i>φ</i><sub>2</sub>) = 4 369 018 m, &nbsp; Δ<i>M</i> = −131 577 m</p>
+          <p><i>s</i> = 131 577 / |cos 266.09°| = 131 577 / 0.068266 = 1 927 430 m = <b>1040.73 NM</b></p>
+          <h4>Great circle</h4>
+          <p>Distance 1 922 243 m = <b>1037.93 NM</b>. Initial course <b>273.44°</b>, final course <b>258.83°</b>.</p>
+          <h4>Comparison</h4>
+          <p>Saving by sailing the great circle: 1040.73 − 1037.93 = <b>2.80 NM</b>. The great circle starts on a more northerly course (273.4° against 266.1°) and turns south of west along the way.</p>
+          <h4>Time and reciprocal</h4>
+          <p>At 6.0 knots: 1040.73 / 6.0 = 173.45 h = <b>173 h 27 min</b>. Reciprocal course: 266.09° − 180° = <b>086.1°</b>.</p>
+        </div>
+        <p class="note">Round-off: the values above are shown to six digits. The calculators keep full precision and round only for display.</p></section>
+    </div>
+  </div>
+  <div class="foot"><span>Rhumb line and great circle on the WGS84 ellipsoid.</span><a href="about.html">About</a></div>
+</div>
+<script>
+(function(){const k='navsuite-night',r=document.documentElement,b=document.querySelector('button.theme');
+const set=()=>b.textContent=r.classList.contains('night')?'Day chart':'Night mode';set();
+b.addEventListener('click',()=>{r.classList.toggle('night');try{localStorage.setItem(k,r.classList.contains('night')?'1':'0')}catch(_){}set()})})();
+</script>
+</body></html>

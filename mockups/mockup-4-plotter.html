@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 4 · Plotter</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.stage{position:relative;height:calc(100vh - 38px);min-height:640px;overflow:hidden;background:var(--paper)}
+.stage [data-chart]{position:absolute;top:0;bottom:0;right:0;left:420px}
+.stage .chart{width:100%;height:100%;border:0}
+.panel{position:absolute;left:20px;top:20px;bottom:104px;width:380px;background:var(--paper);border:1.5px solid var(--ink);padding:16px 18px;overflow:auto;box-shadow:6px 6px 0 rgba(18,40,60,.18)}
+.panel .seg{display:flex;width:100%;margin-bottom:16px}
+.panel .seg button{flex:1;border-right:1px solid var(--ink)}
+.bar{position:absolute;left:20px;right:20px;bottom:20px;background:var(--ink);color:var(--paper);display:flex;gap:44px;align-items:center;padding:12px 22px}
+.bar .read .v{font-size:30px;color:var(--paper)}
+.bar .read .k,.bar .read .v small{color:var(--paper);opacity:.75}
+.bar .read.mag .v{color:var(--paper)}
+.bar .sp{flex:1}
+.bar .theme{color:var(--paper);border-color:rgba(255,255,255,.45)}
+.rosebox{position:absolute;right:24px;top:20px;width:130px;background:var(--paper);border:1.5px solid var(--ink);padding:6px}
+.rd{display:flex;gap:44px}
+.pickrow button{white-space:nowrap}
+</style></head>
+<body data-start="course">
+<div class="mk"><span><b>Mockup 4 of 5 · Plotter.</b> The chart takes the whole window like a chartplotter. Inputs sit in a left panel, key numbers sit in a bar.</span><a href="index.html">All mockups</a></div>
+<div class="stage">
+  <div data-chart="1200x640"></div>
+  <div class="panel">
+    <div class="seg pickrow" role="group" aria-label="Calculator"><button data-pick="course" type="button">Course</button><button data-pick="arrive" type="button">Arrival</button><button data-pick="gc" type="button">Great circle</button></div>
+    <div data-for="course" data-form="course"></div><div data-for="arrive" data-form="arrive"></div><div data-for="gc" data-form="gc"></div>
+  </div>
+  <div class="rosebox" data-rose="225"></div>
+  <div class="bar">
+    <div class="rd" data-for="course"><div class="read"><div class="v">225.2<small>°</small></div><div class="k">Course to steer</div></div><div class="read"><div class="v">515.4<small>NM</small></div><div class="k">Rhumb line distance</div></div><div class="read"><div class="v">515.3<small>NM</small></div><div class="k">Great circle distance</div></div></div>
+    <div class="rd" data-for="arrive"><div class="read"><div class="v">32°38.0′<small>N</small></div><div class="k">Arrival latitude</div></div><div class="read"><div class="v">016°54.5′<small>W</small></div><div class="k">Arrival longitude</div></div></div>
+    <div class="rd" data-for="gc"><div class="read"><div class="v">515.3<small>NM</small></div><div class="k">Distance</div></div><div class="read"><div class="v">227.5°</div><div class="k">Initial course</div></div><div class="read"><div class="v">223.1°</div><div class="k">Final course</div></div><div class="read"><div class="v">5</div><div class="k">Legs, waypoint list opens on tap</div></div></div>
+    <span class="sp"></span><button class="theme" type="button">Night mode</button>
+  </div>
+</div>
+<script src="shared.js"></script></body></html>

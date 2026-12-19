@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 3 · Passage sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.sheet{max-width:1000px;margin:0 auto;padding:24px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double var(--ink);padding-bottom:12px;margin-bottom:8px}
+.pos{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.pos .coord{margin:0}
+.sec{display:grid;grid-template-columns:200px 1fr 1fr;gap:30px;padding:24px 0;border-bottom:1px solid var(--rule);align-items:start}
+.sec h2{font-size:19px}
+.sec p{margin:6px 0 0;font-size:13.5px;color:var(--ink-soft)}
+.sec .field{margin-bottom:10px}
+.sec .coord{display:none}
+.chartrow{padding:24px 0}
+@media(max-width:860px){.pos,.sec{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="mk"><span><b>Mockup 3 of 5 · Passage sheet.</b> One page like a logbook. Enter the two positions once, read every answer together.</span><a href="index.html">All mockups</a></div>
+<div class="sheet">
+  <div class="head"><div><h1>Passage: Cascais to Funchal</h1><div class="note">Positions entered once feed every calculation below.</div></div><button class="theme" type="button">Night mode</button></div>
+  <div class="pos"><div data-coord="dep"></div><div data-coord="arr"></div></div>
+
+  <section class="sec"><div><h2>Course and distance</h2><p>Rhumb line between the two positions.</p></div>
+    <div data-result="course"></div><div data-rose="225" style="width:130px"></div></section>
+  <section class="sec"><div><h2>Arrival point</h2><p>Where a course and distance from departure ends.</p></div>
+    <div><div class="field"><label>Distance</label><input value="515.4"><span class="unit">NM</span></div><div class="field"><label>Azimuth</label><input value="225.2"><span class="unit">°</span></div><button class="go" type="button">Find arrival point</button></div>
+    <div data-result="arrive"></div></section>
+  <section class="sec" style="grid-template-columns:200px 1fr"><div><h2>Great circle</h2><p>Shortest route, split into legs.</p>
+    <div class="field" style="margin-top:12px"><label style="width:50px">Legs</label><input value="5"></div></div>
+    <div data-result="gc"></div></section>
+  <div class="chartrow"><div data-chart="900x420"></div><div class="legend" style="margin-top:8px"><span><i></i>Rhumb line</span><span><i class="g"></i>Great circle</span></div></div>
+</div>
+<script src="shared.js"></script></body></html>

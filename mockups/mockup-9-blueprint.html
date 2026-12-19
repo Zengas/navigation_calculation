@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 9 · Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="layout-core.css"><link rel="stylesheet" href="futuro.css">
+<style>
+
+:root{--paper:#0C2A7A;--shoal:#0F3391;--deep:#123BA6;--land:#1A44B0;--ink:#EAF1FF;--ink-soft:#9FB8F2;--rule:#3B63C8;--magenta:#FFE14D;--on-magenta:#0C2A7A;--field:#0A2366;--gc:#FFE14D;--serif:'Barlow Condensed',sans-serif;--sans:'Barlow',sans-serif;--g:rgba(234,241,255,.07)}
+html.night{--g:rgba(255,90,70,.06)}
+body{background-image:linear-gradient(var(--g) 1px,transparent 1px),linear-gradient(90deg,var(--g) 1px,transparent 1px);background-size:24px 24px}
+.sheet{border:2px solid var(--ink);padding:5px}
+.sheet>.in{border:1px solid var(--ink)}
+.block{display:grid;grid-template-columns:230px 1fr auto;border-bottom:1px solid var(--ink)}
+.block>*{padding:14px 18px;display:flex;align-items:center}
+.block h1{font-size:30px;font-weight:600;letter-spacing:.01em;border-right:1px solid var(--ink)}
+.modes{display:flex;padding:0!important;border-right:1px solid var(--ink)}
+.modes button{flex:1;border:0;border-right:1px solid var(--rule);background:transparent;color:var(--ink-soft);font:600 17px var(--serif);padding:0 10px;white-space:nowrap}
+.modes button:last-child{border-right:0}
+.modes button.on{background:var(--ink);color:var(--paper)}
+.in .body{padding:26px 26px 10px}
+.in .wide{padding:0 26px 18px}
+.coord input,.field input{border-radius:0;border-color:var(--ink);font-weight:600}
+.seg{border-radius:0}.seg button.on{background:var(--ink);color:var(--paper)}
+.read .v{font-size:56px;font-weight:600}
+.go{border-radius:0;font-family:var(--serif);font-size:19px;letter-spacing:.02em;padding:10px 26px}
+.ghost{border-radius:0;border-color:var(--ink);font-family:var(--serif);font-size:17px;color:var(--ink)}
+.theme{border-radius:0}
+table.wp th,table.wp td{border:1px solid var(--rule)}table.wp th{background:var(--deep)!important;color:var(--ink)}
+.scroll{border:1px solid var(--ink)}
+.chart{border:1px solid var(--ink)}
+.chart .land{fill:url(#h);stroke-width:1.4}
+.chart .grat{stroke-dasharray:3 5}
+
+</style></head>
+<body data-start="course">
+<div class="mk"><span><b>Mockup 9 · Blueprint.</b> Drafting sheet. Title block on top, ruled fields, white linework on ultramarine.</span><a href="index.html">All mockups</a></div>
+<div class="app">
+<div class="sheet"><div class="in">
+  <header class="block"><h1>Navigation suite</h1><nav class="modes" aria-label="Calculators"><button data-pick="course" type="button">Course and distance</button><button data-pick="arrive" type="button">Arrival point</button><button data-pick="gc" type="button">Great circle</button></nav><div class="tools"><span class="muted">WGS84</span><button class="theme" type="button">Night mode</button><a class="theme" href="math.html">Math used</a></div></header>
+  <div class="body">
+    <div class="side"><div data-for="course" data-form="course"></div><div data-for="arrive" data-form="arrive"></div><div data-for="gc" data-form="gc"></div></div>
+    <div class="answer">
+      <div class="res"><div data-for="course" data-result="course"></div><div data-for="arrive" data-result="arrive"></div><div data-for="gc" data-result="gc"></div></div>
+      <div class="aside"><div class="rose-wrap" data-rose="225"></div>
+        <div class="exports" data-for="gc"><button class="ghost" type="button">Export CSV</button><button class="ghost" type="button">Export GPX</button></div></div>
+    </div>
+  </div>
+  <div class="wide"><div data-chart="1000x500"></div><div class="legend under"><span><i></i>Rhumb line</span><span><i class="g"></i>Great circle</span><a class="about" href="about.html">About</a></div></div>
+  </div></div>
+</div>
+<script src="shared.js"></script></body></html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 13 · Helm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="futuro.css">
+<style>
+:root{--paper:#E8EBF4;--shoal:#D5DDF0;--deep:#C3CFE8;--land:#FFFFFF;--ink:#161B3A;--ink-soft:#5E6585;--rule:#B6BFDA;--magenta:#FF5638;--on-magenta:#fff;--field:#fff;--gc:#161B3A;--serif:'Sora',sans-serif;--sans:'Manrope',sans-serif;--card:#fff}
+html.night{--card:#140808;--gc:var(--magenta)}
+.wrap{max-width:1260px;margin:0 auto;padding:20px 28px 40px}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.hd h1{font:600 20px var(--serif)}
+.tools{display:flex;gap:12px;align-items:center}.tools a.theme{text-decoration:none;color:inherit;display:inline-block}
+.helm{display:grid;grid-template-columns:minmax(0,1fr) 380px minmax(0,1fr);gap:22px;margin-top:18px;align-items:start}
+.card{background:var(--card);border-radius:26px;padding:24px 24px;box-shadow:0 1px 0 #fff inset,0 20px 44px rgba(22,27,58,.1)}
+html.night .card{box-shadow:none;border:1px solid var(--rule)}
+.wing .coord:last-child,.wing .field:last-of-type{margin-bottom:0}
+.wing .coord .row>span.axis{width:62px}.wing .coord .row{gap:6px}.wing .field label{width:62px}
+.wing h2{font:400 13px var(--sans);color:var(--ink-soft);margin-bottom:12px}
+.dial{display:flex;flex-direction:column;align-items:center;gap:14px}
+.dial .disc{width:330px;height:330px;border-radius:50%;background:var(--card);padding:26px;box-shadow:0 30px 60px rgba(22,27,58,.18),inset 0 0 0 1px var(--rule)}
+html.night .dial .disc{box-shadow:inset 0 0 0 1px var(--rule)}
+.dial .rose-cap{display:none}
+.dnum{text-align:center;line-height:1}
+.dnum b{font:300 66px var(--serif);letter-spacing:-.03em;color:var(--ink)}
+.dnum small{display:block;font-size:13px;color:var(--ink-soft);margin-top:6px}
+.modes{display:inline-flex;background:var(--card);border-radius:999px;padding:5px;box-shadow:0 8px 24px rgba(22,27,58,.12)}
+html.night .modes{box-shadow:inset 0 0 0 1px var(--rule)}
+.modes button{border:0;background:transparent;border-radius:999px;padding:10px 15px;font:600 13.5px var(--sans);color:var(--ink-soft);white-space:nowrap}
+.modes button.on{background:var(--ink);color:var(--card)}
+.go{border-radius:999px;padding:13px 34px;box-shadow:0 12px 28px rgba(255,86,56,.35)}
+html.night .go{box-shadow:none}
+.coord input,.field input{border-radius:12px}
+.band{display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px;background:var(--ink);color:var(--card);border-radius:22px;padding:22px 30px}
+html.night .band{background:var(--card);border:1px solid var(--rule);color:var(--ink)}
+.band .c{padding:0 22px;border-left:1px solid rgba(255,255,255,.22)}.band .c:first-child{border-left:0;padding-left:0}
+.band b{display:block;font:300 44px var(--serif);letter-spacing:-.02em;line-height:1.1}
+.band span{font-size:13px;opacity:.7}
+.band[hidden]{display:none}
+.tablerow{margin-top:22px;display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:end}
+.tablerow .scroll{background:var(--card);border-radius:14px;border-color:var(--rule)}.scroll table.wp th{background:var(--card)}
+.exports{display:grid;gap:8px}.ghost{border-radius:999px;border-color:var(--ink);background:var(--card)}
+.map{margin-top:26px}.map .chart{border:0;border-radius:26px;box-shadow:0 24px 50px rgba(22,27,58,.16)}
+.map .legend{margin-top:10px;justify-content:space-between}.about{margin-left:auto;color:var(--ink)}
+@media(max-width:1000px){.helm{grid-template-columns:1fr}}
+</style></head>
+<body data-start="course">
+<div class="mk"><span><b>Mockup 13 · Helm.</b> Symmetric cockpit: departure on the left, destination on the right, the compass dial between them as the hero.</span><a href="index.html">All mockups</a></div>
+<div class="wrap">
+  <header class="hd"><h1>Navigation suite</h1><div class="tools"><span class="muted">WGS84</span><button class="theme" type="button">Night mode</button><a class="theme" href="math.html">Math used</a></div></header>
+  <section class="helm">
+    <div class="card wing"><div data-coord="dep"></div></div>
+    <div class="dial">
+      <div class="disc"><div data-rose="225"></div></div>
+      <div class="dnum"><b data-for="course">225.2°</b><b data-for="arrive" id="dn">225.2°</b><b data-for="gc">227.5°</b><small><span data-for="course">Course to steer</span><span data-for="arrive">Azimuth</span><span data-for="gc">Initial course</span></small></div>
+      <nav class="modes" aria-label="Calculators"><button data-pick="course" type="button">Course and distance</button><button data-pick="arrive" type="button">Arrival point</button><button data-pick="gc" type="button">Great circle</button></nav>
+      <button class="go" data-for="course" type="button">Calculate course</button><button class="go" data-for="arrive" type="button">Find arrival point</button><button class="go" data-for="gc" type="button">Plan great circle</button>
+    </div>
+    <div class="card wing">
+      <div data-for="course gc" data-coord="arr"></div>
+      <div data-for="arrive"><h2>Course and distance from departure</h2><div class="field"><label>Distance</label><input class="w" value="515.4"><span class="unit">NM</span></div><div class="field"><label>Azimuth</label><input class="w" id="az" value="225.2"><span class="unit">°</span></div></div>
+      <div class="field" data-for="gc" style="margin-top:14px"><label>Legs</label><input value="12"><span class="unit">of 100 at most</span></div>
+    </div>
+  </section>
+  <section class="band" data-for="course"><div class="c"><b>515.4 <small style="font-size:18px">NM</small></b><span>Distance by rhumb line</span></div><div class="c"><b>515.3 <small style="font-size:18px">NM</small></b><span>Great circle distance</span></div><div class="c"><b>0.1 <small style="font-size:18px">NM</small></b><span>Saved by the great circle</span></div></section>
+  <section class="band" data-for="arrive" style="grid-template-columns:repeat(2,1fr)"><div class="c"><b>32°38.0′ N</b><span>Arrival latitude</span></div><div class="c"><b>016°54.5′ W</b><span>Arrival longitude</span></div></section>
+  <section class="band" data-for="gc"><div class="c"><b>515.3 <small style="font-size:18px">NM</small></b><span>Great circle distance</span></div><div class="c"><b>227.5°</b><span>Initial course</span></div><div class="c"><b>223.1°</b><span>Final course</span></div></section>
+  <section class="tablerow" data-for="gc"><div data-wp></div><div class="exports"><button class="ghost" type="button">Export CSV</button><button class="ghost" type="button">Export GPX</button></div></section>
+  <section class="map"><div data-chart="1000x520"></div><div class="legend"><span><i></i>Rhumb line</span><span><i class="g"></i>Great circle</span><a class="about" href="about.html">About</a></div></section>
+</div>
+<script src="shared.js"></script>
+<script>document.body.addEventListener('input',e=>{if(e.target.id==='az'){const v=parseFloat(e.target.value);if(!isNaN(v))document.getElementById('dn').textContent=v.toFixed(1)+'°'}});
+const st=document.createElement('style');st.textContent='.chart .gc{stroke:var(--gc)}.legend i.g{border-top-color:var(--gc)}';document.head.appendChild(st);</script>
+</body></html>

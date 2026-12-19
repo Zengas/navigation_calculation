@@ -1,0 +1,52 @@
+/* Shared look for the About and Math used pages: same palette, type and header as mockup 18. */
+:root{--paper:#EEF6FA;--shoal:rgba(176,230,244,.78);--deep:#9ED6E6;--land:#FFFFFF;--ink:#0A2540;--ink-soft:#4F6B80;--rule:#B5D3E0;--magenta:#0097BD;--on-magenta:#fff;--field:#fff;--gc:#FF6A3D;--cy:#14C8EA;--scopebg:#D4EEF6;--serif:'Urbanist',sans-serif;--sans:'Hanken Grotesk',sans-serif;--card:rgba(255,255,255,.78)}
+html.night{--shoal:rgba(40,12,10,.85);--gc:var(--magenta);--cy:var(--magenta);--card:rgba(20,8,8,.85);--scopebg:#1d0c0c}
+body{background:radial-gradient(1000px 560px at 50% 0,#FFFFFF 0,transparent 70%),linear-gradient(#F4FAFD,#DCEDF4) fixed;font-family:var(--sans);color:var(--ink)}
+html.night body{background:var(--paper)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 28px 50px}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.hd h1{font:300 30px var(--serif);letter-spacing:-.01em;margin:0}
+.hd h1 a{color:var(--ink);text-decoration:none}
+.tools{display:flex;gap:12px;align-items:center;justify-content:flex-end}
+.tools .muted{color:var(--ink-soft)}
+.tools a.theme{text-decoration:none;color:inherit;display:inline-block}
+button.theme,a.theme{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:7px 18px;font:600 13px var(--sans);color:var(--ink);min-width:108px;text-align:center}
+.modes{display:inline-flex;background:var(--card);border-radius:999px;padding:4px;border:1px solid var(--rule)}
+.modes a{border-radius:999px;padding:9px 20px;font:600 14px var(--sans);color:var(--ink-soft);white-space:nowrap;text-decoration:none}
+.modes a.on{background:var(--ink);color:var(--paper)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
+
+/* page body */
+.intro{margin:34px 0 22px;max-width:70ch}
+.intro h2{font:300 40px/1.1 var(--serif);letter-spacing:-.015em;margin:0 0 12px;border:0;padding:0}
+.intro p{font-size:18px;line-height:1.6;color:var(--ink-soft);margin:0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:26px 30px;backdrop-filter:blur(10px)}
+.card h3{font:600 22px var(--serif);margin:0 0 8px;letter-spacing:-.005em}
+.card h4{font:700 14px var(--sans);margin:20px 0 4px;color:var(--ink)}
+.card p,.card li{font-size:16px;line-height:1.65;max-width:68ch;margin:6px 0}
+.card ul{padding-left:20px;margin:6px 0}
+.card a{color:var(--ink)}
+.card i{font-family:var(--serif);font-style:italic}
+
+/* About */
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.agrid .wide{grid-column:1/-1}
+.sig{margin-top:26px;color:var(--ink-soft);font-size:14px}
+
+/* Math used */
+.mgrid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+.toc{position:sticky;top:18px;padding:18px 20px}
+.toc b{display:block;font:700 12px var(--sans);color:var(--ink-soft);margin-bottom:8px;letter-spacing:.02em}
+.toc a{display:block;padding:7px 0;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none;font:600 14px var(--sans)}
+.toc a:first-of-type{border-top:0}
+.toc a:hover{color:var(--magenta)}
+.sections{display:grid;gap:22px}
+.f{font-family:var(--serif);font-size:18px;background:var(--shoal);border-left:4px solid var(--magenta);border-radius:0 12px 12px 0;padding:11px 18px;margin:10px 0;line-height:1.9;overflow-x:auto}
+table.k{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+table.k td,table.k th{padding:6px 22px 6px 0;border-bottom:1px solid var(--rule);font-size:15px;text-align:left}
+table.k th{font-size:12px;color:var(--ink-soft);border-bottom:1.5px solid var(--ink)}
+.ex{border:1.5px solid var(--magenta);border-radius:16px;padding:6px 22px 14px;margin:12px 0;background:var(--card)}
+.ex p{margin:5px 0}
+.note{font-size:14px;color:var(--ink-soft)}
+.foot{display:flex;justify-content:space-between;margin-top:26px;color:var(--ink-soft);font-size:13px}.foot a{color:var(--ink)}
+@media(max-width:900px){.mgrid,.agrid{grid-template-columns:1fr}.toc{position:static}.hd{grid-template-columns:1fr}.tools{justify-content:flex-start;margin-top:10px}}

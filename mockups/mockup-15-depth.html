@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 15 · Depth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="futuro.css">
+<style>
+:root{--paper:#EEF4FF;--shoal:transparent;--deep:#0B3A8C;--land:#071C47;--ink:#FFFFFF;--ink-soft:#B7CBF2;--rule:rgba(255,255,255,.22);--magenta:#FFB020;--on-magenta:#1A1200;--field:rgba(255,255,255,.1);--gc:#7DF9FF;--glass:rgba(8,28,72,.62);--serif:'Fraunces',serif;--sans:'Outfit',sans-serif}
+html.night{--glass:rgba(10,4,4,.8);--gc:var(--magenta)}
+body{background:#06204F;color:var(--ink)}
+.mk{background:#0A2A66;color:#fff;border-bottom:1px solid rgba(255,255,255,.2)}.mk a{color:#fff}html.night .mk{background:#2a0e0e}
+.stage{position:relative;overflow:hidden;background:
+ radial-gradient(1200px 700px at 78% 30%,#1D6BD6 0,transparent 62%),
+ radial-gradient(900px 600px at 10% 90%,#0B3A8C 0,transparent 65%),
+ repeating-radial-gradient(circle at 78% 30%,rgba(255,255,255,.05) 0 2px,transparent 2px 46px),#06204F}
+html.night .stage{background:var(--paper)}
+.stage>[data-chart]{display:block}
+.stage .chart{background:transparent;border:0;width:100%;height:auto;display:block}
+.chart .grat{stroke:rgba(255,255,255,.12)}
+.chart .lab{fill:rgba(255,255,255,.55)}
+.chart .land{fill:var(--land);stroke:rgba(255,255,255,.55)}
+.chart .rh{stroke:#fff;stroke-width:2.4}.chart .gc{stroke:var(--gc);stroke-width:2.6;filter:drop-shadow(0 0 6px var(--gc))}
+html.night .chart .gc{filter:none}
+.chart .pt{fill:#06204F;stroke:var(--magenta);stroke-width:3}
+.chart .place{fill:#fff;font-size:15px}
+.glass{position:absolute;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--rule);border-radius:20px;color:var(--ink)}
+.brand{position:absolute;left:36px;top:26px}.brand h1{font:300 40px var(--serif);letter-spacing:-.02em}
+.brand p{margin:2px 0 0;color:var(--ink-soft);font-size:14px}
+.tools{position:absolute;right:30px;top:30px;display:flex;gap:10px;align-items:center}.tools .muted{color:var(--ink-soft)}
+.tools .theme{background:var(--glass);border-color:var(--rule);color:var(--ink)}.tools a.theme{text-decoration:none;display:inline-block}
+.dock{left:30px;top:120px;width:410px;padding:18px 22px 22px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(255,255,255,.08);border-radius:12px;padding:4px;margin-bottom:18px}
+.modes button{border:0;background:transparent;border-radius:9px;padding:9px 4px;font:600 13px var(--sans);color:var(--ink-soft)}
+.modes button.on{background:#fff;color:#06204F}
+.dock .coord input,.dock .field input{border-radius:10px;border-color:var(--rule);color:#fff}
+.dock .coord legend{color:var(--ink-soft)}
+.seg{border-color:#fff;border-radius:8px}.seg button.on{background:#fff;color:#06204F}
+.go{border-radius:12px;font-weight:600}
+.callout{left:calc(50% + 46px);top:calc(50% - 84px);padding:14px 20px}
+.callout b{font:300 34px var(--serif);display:block;line-height:1.1}.callout span{font-size:13px;color:var(--ink-soft)}
+.callout:after{content:"";position:absolute;left:-46px;bottom:26px;width:46px;height:1px;background:#fff}
+.rose{right:30px;top:104px;width:190px;padding:14px 14px 10px}.rose .rose-cap{color:var(--ink-soft);text-align:center}
+.rose .rose{width:100%}
+.rose svg .ring,.rose svg .tick{stroke:#fff}.rose svg .card{fill:#fff}.rose svg circle[fill]{fill:#fff}.rose svg .tail{fill:#8FB0F0}.rose svg .needle{fill:var(--magenta)}
+.results{right:30px;top:352px;width:300px;padding:18px 22px}
+.results .read .v{font-size:40px;font-weight:300}.results .read .k,.results .read .v small{color:var(--ink-soft)}
+.results .read.mag .v{color:var(--magenta)}.results .note{color:var(--ink-soft);font-size:13px}
+.results .scroll{display:none}.results>div>.gcres>.note{display:none}
+.drawer{left:30px;right:30px;bottom:26px;padding:16px 20px;display:grid;grid-template-columns:1fr 160px;gap:20px;align-items:end}
+.drawer .scroll{border:0;max-height:132px}.drawer .scroll table.wp th{background:#0A2A66;color:#fff}.drawer table.wp td{border-color:var(--rule)}.drawer table.wp th{border-color:#fff}
+.drawer .exports{display:grid;gap:8px}.ghost{border-radius:12px;border-color:#fff;color:#fff}
+html.night .drawer .scroll table.wp th{background:#140808}
+.foot{position:absolute;right:34px;bottom:12px}.foot a{color:var(--ink-soft)}
+.stage.tall{min-height:700px}
+</style></head>
+<body data-start="course">
+<div class="mk"><span><b>Mockup 15 · Depth.</b> Map-first. The chart is the whole screen; controls, results and a callout on the route float over it as glass panels.</span><a href="index.html">All mockups</a></div>
+<div class="stage tall">
+  <div data-chart="1000x700"></div>
+  <div class="brand"><h1>Navigation suite</h1><p>Courses and routes on the WGS84 ellipsoid</p></div>
+  <div class="tools"><span class="muted">WGS84</span><button class="theme" type="button">Night mode</button><a class="theme" href="math.html">Math used</a></div>
+  <div class="glass dock"><nav class="modes" aria-label="Calculators"><button data-pick="course" type="button">Course and distance</button><button data-pick="arrive" type="button">Arrival point</button><button data-pick="gc" type="button">Great circle</button></nav>
+    <div data-for="course" data-form="course"></div><div data-for="arrive" data-form="arrive"></div><div data-for="gc" data-form="gc"></div></div>
+  <div class="glass callout"><b data-for="course arrive">515.4 NM</b><b data-for="gc">515.3 NM</b><span data-for="course arrive">at 225.2° by rhumb line</span><span data-for="gc">great circle, 12 legs</span></div>
+  <div class="glass rose" data-rose="225"></div>
+  <div class="glass results"><div data-for="course" data-result="course"></div><div data-for="arrive" data-result="arrive"></div><div data-for="gc" data-result="gc"></div></div>
+  <div class="glass drawer" data-for="gc"><div data-wp></div><div class="exports"><button class="ghost" type="button">Export CSV</button><button class="ghost" type="button">Export GPX</button></div></div>
+  <div class="foot"><a href="about.html">About</a></div>
+</div>
+<script src="shared.js"></script></body></html>

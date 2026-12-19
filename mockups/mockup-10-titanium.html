@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 10 · Titanium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="layout-core.css"><link rel="stylesheet" href="futuro.css">
+<style>
+
+:root{--paper:#DDE1E5;--shoal:#B9CCD6;--deep:#A5BDCB;--land:#E9E8E3;--ink:#14181C;--ink-soft:#586068;--rule:#A4AEB6;--magenta:#007A5A;--on-magenta:#fff;--field:#F8F9FA;--gc:#E8590C;--panel:linear-gradient(180deg,#EEF0F2,#D5D9DD);--serif:'Oxanium',sans-serif;--sans:'Hanken Grotesk',sans-serif;--panelc:#E3E6E9}
+html.night{--gc:var(--magenta);--panel:linear-gradient(180deg,#1d0c0c,#150808);--panelc:#190a0a}
+.strip{display:flex;align-items:center;gap:26px;background:#171B20;color:#E8ECEF;border-radius:14px;padding:10px 14px 10px 24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(20,24,28,.25)}
+html.night .strip{background:#0b0404;color:var(--ink)}
+.strip h1{font-size:18px;font-weight:600;letter-spacing:.04em;margin-right:auto;white-space:nowrap}
+.modes{display:flex;gap:8px}
+.modes button{background:linear-gradient(180deg,#2A3037,#1C2025);border:1px solid #394048;border-radius:8px;color:#AEB7BF;padding:9px 18px 9px 30px;font:600 14px var(--sans);position:relative}
+.modes button:before{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#3b434b}
+.modes button.on{color:#fff;box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
+.modes button.on:before{background:#2CE6A0;box-shadow:0 0 10px #2CE6A0}
+html.night .modes button.on:before{background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
+.strip .theme{color:#E8ECEF;border-color:#4A525A}.strip .muted{color:#9AA4AC}
+html.night .strip .theme{color:var(--ink);border-color:var(--rule)}
+.body{gap:20px;padding:20px 0 14px;align-items:stretch}
+.side,.answer{background:var(--panel);border-radius:16px;padding:22px 24px;box-shadow:inset 0 1px 0 #fff,0 1px 0 var(--rule),0 12px 28px rgba(20,24,28,.12)}
+html.night .side,html.night .answer{box-shadow:none;border:1px solid var(--rule)}
+.answer{padding-right:20px}
+.read .v{font-size:44px;font-weight:600}.read.mag .v{color:var(--magenta)}
+.go{border-radius:8px;box-shadow:0 3px 0 #004d39;letter-spacing:.02em}
+html.night .go{box-shadow:none}
+.ghost{border-radius:8px;border-color:var(--ink);background:rgba(255,255,255,.5)}
+html.night .ghost{background:transparent}
+.coord input,.field input{border-radius:6px;box-shadow:inset 0 2px 3px rgba(20,24,28,.12)}
+.scroll{border-radius:8px;background:var(--field)}
+.scroll table.wp th{background:var(--field)}
+.wide .chart{border:0;border-radius:6px}
+.wide>[data-chart]{background:#14181C;padding:12px;border-radius:18px;box-shadow:inset 0 0 0 2px #2c333a,0 14px 30px rgba(20,24,28,.3)}
+html.night .wide>[data-chart]{background:#0b0404;box-shadow:inset 0 0 0 2px var(--rule)}
+
+</style></head>
+<body data-start="course">
+<div class="mk"><span><b>Mockup 10 · Titanium.</b> Instrument panel. Graphite command strip with key switches, two machined panels, black-bezel chart.</span><a href="index.html">All mockups</a></div>
+<div class="app">
+<header class="strip"><h1>Navigation suite</h1><nav class="modes" aria-label="Calculators"><button data-pick="course" type="button">Course and distance</button><button data-pick="arrive" type="button">Arrival point</button><button data-pick="gc" type="button">Great circle</button></nav><div class="tools"><span class="muted">WGS84</span><button class="theme" type="button">Night mode</button><a class="theme" href="math.html">Math used</a></div></header>
+  <div class="body">
+    <div class="side"><div data-for="course" data-form="course"></div><div data-for="arrive" data-form="arrive"></div><div data-for="gc" data-form="gc"></div></div>
+    <div class="answer">
+      <div class="res"><div data-for="course" data-result="course"></div><div data-for="arrive" data-result="arrive"></div><div data-for="gc" data-result="gc"></div></div>
+      <div class="aside"><div class="rose-wrap" data-rose="225"></div>
+        <div class="exports" data-for="gc"><button class="ghost" type="button">Export CSV</button><button class="ghost" type="button">Export GPX</button></div></div>
+    </div>
+  </div>
+  <div class="wide"><div data-chart="1000x500"></div><div class="legend under"><span><i></i>Rhumb line</span><span><i class="g"></i>Great circle</span><a class="about" href="about.html">About</a></div></div>
+</div>
+<script src="shared.js"></script></body></html>

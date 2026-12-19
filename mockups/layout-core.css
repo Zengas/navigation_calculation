@@ -1,0 +1,31 @@
+/* Layout rules agreed so far, shared by mockups 7 to 11.
+   - mode bar carries WGS84, Night mode, Math used on its own line
+   - form left; answer, compass and exports right
+   - Calculate: just under the form in Course and Arrival, on the table's bottom line in Great circle
+   - Export CSV / GPX: right of the table, right edge on the map's right edge, bottom on the table's bottom
+   - map under the bar, same width as the bar, 100 px taller than v1 mock, true proportions
+   - About link: lower right of the map
+   - Night mode / Day chart button: fixed width */
+.app{max-width:1080px;margin:0 auto;padding:20px 24px 36px}
+.tools{display:flex;gap:12px;align-items:center}
+.tools .muted{font-size:14px}
+.tools a.theme{text-decoration:none;color:inherit;display:inline-block}
+.body{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:36px;padding:26px 0 10px}
+.side{display:flex;flex-direction:column}
+.side>[data-form]:not([hidden]){display:flex;flex-direction:column;flex:1}
+.side .go{margin-top:auto;align-self:flex-start}
+.side .coord:last-of-type,.side .field:last-of-type{margin-bottom:22px}
+.answer{display:grid;grid-template-columns:1fr 150px;gap:24px}
+.res{display:flex;flex-direction:column}
+.res>[data-result]:not([hidden]){flex:1;display:flex;flex-direction:column}
+.aside{display:flex;flex-direction:column;gap:14px}
+.rose-wrap{width:150px}
+.exports{margin-top:auto;display:grid;gap:8px}
+.exports .ghost{width:100%}
+.wide{padding-top:14px}
+.legend.under{margin-top:8px;justify-content:space-between}
+.about{margin-left:auto;font-size:15px}
+.chart .gc{stroke:var(--gc,var(--magenta))}
+@media(max-width:820px){.body{grid-template-columns:1fr}.answer{grid-template-columns:1fr}}
+.legend i.g{border-top-color:var(--gc,var(--magenta))}
+.about{color:var(--ink)}

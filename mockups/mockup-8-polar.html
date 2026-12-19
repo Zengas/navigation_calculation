@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 8 · Polar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="layout-core.css"><link rel="stylesheet" href="futuro.css">
+<style>
+
+:root{--paper:#F4F7FB;--shoal:#E3EBF6;--deep:#D0DDF0;--land:#FFFFFF;--ink:#0B1633;--ink-soft:#62708A;--rule:#C3CFE2;--magenta:#2438FF;--on-magenta:#fff;--field:transparent;--gc:#FF5A1F;--serif:'Outfit',sans-serif;--sans:'Instrument Sans',sans-serif}
+html.night{--gc:var(--magenta);--field:transparent}
+.top{padding:10px 0 20px}
+.top h1{font-size:44px;font-weight:200;letter-spacing:-.02em}
+.line{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.modes{display:inline-flex;background:var(--shoal);border-radius:999px;padding:4px}
+.modes button{border:0;background:transparent;border-radius:999px;padding:10px 22px;font:600 14px var(--sans);color:var(--ink-soft)}
+.modes button.on{background:var(--ink);color:var(--paper)}
+.body{padding-top:34px}
+.coord input,.field input{background:transparent;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;font-weight:400;padding:6px 4px}
+.seg{border-radius:999px;border-color:var(--rule)}.seg button.on{background:var(--magenta);color:#fff}
+.read .v{font-size:76px;font-weight:200;letter-spacing:-.03em;line-height:1}
+.read .v small{font-size:22px;font-weight:300}
+.gcres .read .v{font-size:44px}.gcres .read .v small{font-size:16px}
+.go{border-radius:999px;padding:13px 30px;box-shadow:0 10px 26px rgba(36,56,255,.28)}
+.ghost{border-radius:999px;border-color:var(--rule);font-weight:600}
+table.wp th{border-bottom:1px solid var(--ink);font-weight:600}
+.scroll{border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.scroll table.wp th{background:var(--paper)}
+.chart{border:0;border-radius:22px;box-shadow:0 18px 50px rgba(11,22,51,.12)}
+.chart .land{stroke-width:.8}
+.chart .rh{stroke-width:2.4}
+
+</style></head>
+<body data-start="course">
+<div class="mk"><span><b>Mockup 8 · Polar.</b> Light and airy. Capsule tabs, hairline fields, very thin oversized numerals.</span><a href="index.html">All mockups</a></div>
+<div class="app">
+<header class="top"><h1>Navigation suite</h1></header>
+  <div class="line"><nav class="modes" aria-label="Calculators"><button data-pick="course" type="button">Course and distance</button><button data-pick="arrive" type="button">Arrival point</button><button data-pick="gc" type="button">Great circle</button></nav><div class="tools"><span class="muted">WGS84</span><button class="theme" type="button">Night mode</button><a class="theme" href="math.html">Math used</a></div></div>
+  <div class="body">
+    <div class="side"><div data-for="course" data-form="course"></div><div data-for="arrive" data-form="arrive"></div><div data-for="gc" data-form="gc"></div></div>
+    <div class="answer">
+      <div class="res"><div data-for="course" data-result="course"></div><div data-for="arrive" data-result="arrive"></div><div data-for="gc" data-result="gc"></div></div>
+      <div class="aside"><div class="rose-wrap" data-rose="225"></div>
+        <div class="exports" data-for="gc"><button class="ghost" type="button">Export CSV</button><button class="ghost" type="button">Export GPX</button></div></div>
+    </div>
+  </div>
+  <div class="wide"><div data-chart="1000x500"></div><div class="legend under"><span><i></i>Rhumb line</span><span><i class="g"></i>Great circle</span><a class="about" href="about.html">About</a></div></div>
+</div>
+<script src="shared.js"></script></body></html>
