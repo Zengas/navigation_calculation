@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 12 · Scope</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="futuro.css">
+<style>
+:root{--paper:#020B09;--shoal:#06130F;--deep:#0B211A;--land:#0E2A22;--ink:#D2FFEC;--ink-soft:#63AC93;--rule:#145040;--magenta:#5CFFB5;--on-magenta:#02140D;--field:#010806;--amber:#FFC857;--serif:'Rajdhani',sans-serif;--sans:'Sora',sans-serif}
+html.night{--amber:var(--ink)}
+body{background:radial-gradient(1100px 700px at 30% 40%,#07251D 0,var(--paper) 70%) fixed}
+html.night body{background:var(--paper)}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 28px 40px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hd h1{font:600 30px var(--serif);letter-spacing:.04em}
+.tools{display:flex;gap:12px;align-items:center}.tools a.theme{text-decoration:none;color:inherit;display:inline-block}
+.grid{display:grid;grid-template-columns:minmax(520px,640px) 1fr;gap:34px;align-items:start}
+.scope{position:relative}
+.scope svg{width:100%;height:auto;display:block}
+.scope .ring{fill:none;stroke:var(--rule);stroke-width:1}
+.scope .rim{fill:var(--shoal);stroke:var(--magenta);stroke-width:1.5}
+.scope .tick{stroke:var(--ink-soft);stroke-width:1}
+.scope .lbl{font:600 12px var(--serif);fill:var(--ink-soft);text-anchor:middle;letter-spacing:.06em}
+.scope .rl{font:500 10.5px var(--sans);fill:var(--ink-soft)}
+.scope .land{fill:var(--land);stroke:var(--ink-soft);stroke-width:1}
+.scope .gcl{stroke:var(--magenta);stroke-width:2.4;filter:drop-shadow(0 0 5px var(--magenta))}
+.scope .rhl{stroke:var(--amber);stroke-width:2;fill:none;stroke-dasharray:6 4;filter:drop-shadow(0 0 4px var(--amber))}
+.scope .wp{fill:var(--paper);stroke:var(--magenta);stroke-width:1.8}
+.scope .pt{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
+.scope .name{font:600 15px var(--serif);fill:var(--ink)}
+.scope .sweep{transform-origin:300px 300px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;margin-top:6px;font-size:13px;color:var(--ink-soft)}
+.cap i{display:inline-block;width:26px;border-top:2px solid var(--magenta);vertical-align:middle;margin-right:6px}.cap i.a{border-top:2px dashed var(--amber)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:22px}
+.modes button{border:0;background:transparent;color:var(--ink-soft);padding:13px 6px;font:600 17px var(--serif);letter-spacing:.03em;border-right:1px solid var(--rule)}
+.modes button:last-child{border-right:0}
+.modes button.on{background:var(--magenta);color:var(--on-magenta)}
+.read .v{font-weight:600;font-size:56px}
+.read.mag .v{color:var(--magenta);text-shadow:0 0 22px rgba(92,255,181,.4)}
+.go{border-radius:4px;box-shadow:0 0 24px rgba(92,255,181,.3)}
+.ghost{border-radius:4px;border-color:var(--rule);color:var(--ink)}
+.coord input,.field input{border-radius:4px}
+.out{margin-top:6px;padding-top:18px;border-top:1px solid var(--rule)}
+.gcside .scroll,.gcside>.gcres>.note{display:none}
+.tbl{margin-top:24px}
+.tbl .scroll{max-height:250px}
+.tbl .bar{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+.foot{display:flex;justify-content:flex-end;margin-top:14px}
+.foot a{color:var(--ink)}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body data-start="course">
+<div class="mk"><span><b>Mockup 12 · Scope.</b> The chart is a radar-style scope centred on the departure point. Rings are true distances, so the great circle is a straight line and the rhumb line bows away from it.</span><a href="index.html">All mockups</a></div>
+<div class="wrap">
+  <header class="hd"><h1>Navigation suite</h1><div class="tools"><span class="muted">WGS84</span><button class="theme" type="button">Night mode</button><a class="theme" href="math.html">Math used</a></div></header>
+  <div class="grid">
+    <section class="scope"><svg id="scope" viewBox="-12 -12 624 624" role="img" aria-label="Scope centred on Cascais: Funchal lies at bearing 227.5 degrees, 515 nautical miles"></svg>
+      <div class="cap"><span><i></i>Great circle</span><span><i class="a"></i>Rhumb line</span><span>Rings every 100 NM. The rhumb line leaves at 225.2°, the great circle at 227.5°.</span></div></section>
+    <aside>
+      <nav class="modes" aria-label="Calculators"><button data-pick="course" type="button">Course</button><button data-pick="arrive" type="button">Arrival</button><button data-pick="gc" type="button">Great circle</button></nav>
+      <div data-for="course" data-form="course"></div><div data-for="arrive" data-form="arrive"></div><div data-for="gc" data-form="gc"></div>
+      <div class="out"><div data-for="course" data-result="course"></div><div data-for="arrive" data-result="arrive"></div><div class="gcside" data-for="gc" data-result="gc"></div></div>
+    </aside>
+  </div>
+  <section class="tbl" data-for="gc"><div data-wp></div><div class="bar"><button class="ghost" type="button">Export CSV</button><button class="ghost" type="button">Export GPX</button></div></section>
+  <div class="foot"><a href="about.html">About</a></div>
+</div>
+<script src="shared.js"></script>
+<script>
+(function(){
+const D=Math.PI/180,NM=3440.065,C=300,R=272,RANGE=600,P1=38.6917*D,L1=-9.4167*D;
+const polar=(lat,lon)=>{const p=lat*D,dl=lon*D-L1,a=Math.sin((p-P1)/2)**2+Math.cos(P1)*Math.cos(p)*Math.sin(dl/2)**2;
+  return {r:2*Math.asin(Math.sqrt(a))*NM,az:Math.atan2(Math.sin(dl)*Math.cos(p),Math.cos(P1)*Math.sin(p)-Math.sin(P1)*Math.cos(p)*Math.cos(dl))}};
+const xy=(r,az)=>[C+r/RANGE*R*Math.sin(az),C-r/RANGE*R*Math.cos(az)];
+const pp=(lat,lon)=>{const q=polar(lat,lon);return xy(q.r,q.az)};
+let s='<defs><radialGradient id="sw" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(300 300) scale(272)"><stop offset="0" stop-color="var(--magenta)" stop-opacity=".0"/><stop offset="1" stop-color="var(--magenta)" stop-opacity=".22"/></radialGradient><clipPath id="clip"><circle cx="300" cy="300" r="272"/></clipPath></defs>';
+s+=`<circle class="rim" cx="300" cy="300" r="286"/><circle cx="300" cy="300" r="272" fill="var(--paper)"/>`;
+// land (clipped)
+const coast=[[-8.8,41.8],[-8.75,41.1],[-8.75,40.6],[-8.9,40.15],[-9.4,39.35],[-9.5,38.78],[-9.42,38.69],[-9.2,38.65],[-8.95,38.5],[-8.85,38.0],[-9.0,37.02],[-8.0,37.0],[-7.4,37.2],[-6.3,36.5],[-5.4,36.0],[-5.9,35.8],[-6.8,34.0],[-8.5,33.2],[-9.3,32.3],[-9.8,31.5],[-9.7,30.0]];
+let pts=coast.map(c=>pp(c[1],c[0]));
+[175,90,10].forEach(a=>pts.push(xy(1100,a*D)));
+s+=`<g clip-path="url(#clip)"><path class="land" d="M${pts.map(p=>p.join(' ')).join(' L')} Z"/>`;
+for(let n=1;n<=6;n++)s+=`<circle class="ring" cx="300" cy="300" r="${n*R/6}"/>`;
+s+=`<line class="ring" x1="300" y1="28" x2="300" y2="572"/><line class="ring" x1="28" y1="300" x2="572" y2="300"/>`;
+// rhumb line (true loxodrome points)
+const psi=p=>Math.log(Math.tan(Math.PI/4+p/2)),P2=32.6333*D,L2=-16.9083*D;let rh=[];
+for(let i=0;i<=40;i++){const t=i/40,p=P1+t*(P2-P1),l=L1+(psi(p)-psi(P1))/(psi(P2)-psi(P1))*(L2-L1);rh.push(pp(p/D,l/D))}
+s+=`<path class="rhl" d="M${rh.map(p=>p.join(' ')).join(' L')}"/>`;
+const AZ=227.5*D,end=xy(515.3,AZ);
+s+=`<line class="gcl" x1="300" y1="300" x2="${end[0]}" y2="${end[1]}"/><g data-for="gc">`;
+for(let i=1;i<12;i++){const q=xy(515.3*i/12,AZ);s+=`<circle class="wp" cx="${q[0]}" cy="${q[1]}" r="4"/>`}
+s+=`</g><g class="sweep"><path d="M300 300 L300 28 A272 272 0 0 0 ${xy(RANGE,-38*D).join(' ')} Z" fill="url(#sw)"/></g></g>`;
+for(let n=1;n<=6;n++)s+=`<text class="rl" x="304" y="${300-n*R/6+12}">${n*100}</text>`;
+// bearing ticks and labels
+for(let a=0;a<360;a+=5){const big=a%30===0,r1=286,r2=big?272:278,rr=a*D;
+  s+=`<line class="tick" x1="${C+r1*Math.sin(rr)}" y1="${C-r1*Math.cos(rr)}" x2="${C+r2*Math.sin(rr)}" y2="${C-r2*Math.cos(rr)}"/>`;
+  if(big)s+=`<text class="lbl" x="${C+301*Math.sin(rr)}" y="${C-301*Math.cos(rr)+4}">${String(a).padStart(3,'0')}</text>`}
+// bearing marker on the rim
+const m=xy(290,AZ),m2=xy(272,AZ);s+=`<line stroke="var(--magenta)" stroke-width="4" x1="${m[0]}" y1="${m[1]}" x2="${m2[0]}" y2="${m2[1]}"/>`;
+s+=`<circle class="pt" cx="300" cy="300" r="7"/><circle class="pt" cx="${end[0]}" cy="${end[1]}" r="7" style="stroke:var(--magenta)"/>`;
+s+=`<text class="name" x="312" y="284">Cascais</text><text class="name" x="${end[0]+12}" y="${end[1]-10}">Funchal</text>`;
+document.getElementById('scope').innerHTML=s;
+})();
+</script></body></html>

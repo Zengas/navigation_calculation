@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 16 · Holo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;500;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="futuro.css">
+<style>
+:root{--paper:#EEF6FA;--shoal:rgba(176,230,244,.78);--deep:#9ED6E6;--land:#FFFFFF;--ink:#0A2540;--ink-soft:#4F6B80;--rule:#B5D3E0;--magenta:#0097BD;--on-magenta:#fff;--field:#fff;--gc:#FF6A3D;--cy:#14C8EA;--serif:'Urbanist',sans-serif;--sans:'Hanken Grotesk',sans-serif;--card:rgba(255,255,255,.78)}
+html.night{--shoal:rgba(40,12,10,.85);--gc:var(--magenta);--cy:var(--magenta);--card:rgba(20,8,8,.85)}
+body{background:radial-gradient(1000px 560px at 50% 0,#FFFFFF 0,transparent 70%),linear-gradient(#F4FAFD,#DCEDF4) fixed}
+html.night body{background:var(--paper)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 28px 40px}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.hd h1{font:300 30px var(--serif);letter-spacing:-.01em}
+.tools{display:flex;gap:12px;align-items:center;justify-content:flex-end}.tools a.theme{text-decoration:none;color:inherit;display:inline-block}
+.modes{display:inline-flex;background:var(--card);border-radius:999px;padding:4px;border:1px solid var(--rule)}
+.modes button{border:0;background:transparent;border-radius:999px;padding:9px 20px;font:600 14px var(--sans);color:var(--ink-soft);white-space:nowrap}
+.modes button.on{background:var(--ink);color:var(--paper)}
+.scene{position:relative;perspective:1500px;height:580px;margin-top:6px}
+.plane{position:absolute;left:50%;top:20px;width:900px;margin-left:-450px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-5deg);transform-origin:50% 60%;background:rgba(255,255,255,.4);box-shadow:0 70px 70px -10px rgba(0,70,100,.3);border:1px solid rgba(20,200,234,.55)}
+.plane .chart{border:0;display:block}
+.chart .grat{stroke:rgba(20,200,234,.38)}
+.chart .lab{fill:#4F6B80}.chart .land{stroke:#0A2540;stroke-width:1.2}
+.chart .rh{stroke:#0A2540;stroke-width:3}.chart .gc{stroke:var(--gc);stroke-width:3;stroke-dasharray:none}
+.chart .pt{display:none}.chart .place{display:none}
+.rosefloat{position:absolute;left:26px;bottom:22px;width:150px}.rosefloat .rose-cap{display:none}
+.pin{position:absolute;width:0;height:0;transform-style:preserve-3d}
+.pin .beam{position:absolute;left:-1px;bottom:0;width:2px;height:var(--h);transform-origin:50% 100%;transform:rotateX(-90deg);background:linear-gradient(to top,rgba(20,200,234,0),var(--cy))}
+.pin .tip{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--cy);transform:translateZ(var(--h)) rotateX(-58deg);box-shadow:0 0 14px var(--cy)}
+.pin .tag{position:absolute;left:0;top:0;transform:translateZ(calc(var(--h) + 8px)) rotateX(-58deg) translate(-50%,-100%);background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:7px 12px;white-space:nowrap;font:600 14px var(--sans);color:var(--ink);box-shadow:0 8px 20px rgba(10,37,64,.15);text-align:center;line-height:1.25}
+.pin .tag small{display:block;font-weight:400;color:var(--ink-soft);font-size:12px}
+.dock{align-items:start;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:22px 26px;backdrop-filter:blur(10px)}
+.read .v{font-weight:300;font-size:50px}.read.mag .v{color:var(--magenta)}
+.go{border-radius:999px;padding:12px 30px;box-shadow:0 10px 24px rgba(0,151,189,.32)}html.night .go{box-shadow:none}
+.ghost{border-radius:999px;border-color:var(--ink);background:var(--card)}
+.coord input,.field input{border-radius:10px}
+.card .scroll,.card>div>.gcres>.note{display:none}
+.tablerow{display:grid;grid-template-columns:1fr 150px;gap:22px;align-items:end;margin-top:22px}
+.tablerow .scroll{background:var(--card);border-radius:16px}.scroll table.wp th{background:#F2F8FB}html.night .scroll table.wp th{background:#140808}
+.exports{display:grid;gap:8px}
+.foot{display:flex;justify-content:space-between;margin-top:18px;color:var(--ink-soft);font-size:13px}.foot a{color:var(--ink)}
+@media(max-width:1000px){.dock{grid-template-columns:1fr}}
+</style></head>
+<body data-start="course">
+<div class="mk"><span><b>Mockup 16 · Holo.</b> The chart is a glass plane in perspective. Each position stands up as a beam with a tag. Controls and results sit below.</span><a href="index.html">All mockups</a></div>
+<div class="wrap">
+  <header class="hd"><h1>Navigation suite</h1><nav class="modes" aria-label="Calculators"><button data-pick="course" type="button">Course and distance</button><button data-pick="arrive" type="button">Arrival point</button><button data-pick="gc" type="button">Great circle</button></nav>
+    <div class="tools"><span class="muted">WGS84</span><button class="theme" type="button">Night mode</button><a class="theme" href="math.html">Math used</a></div></header>
+  <section class="scene"><div class="plane" id="plane"><div data-chart="900x560"></div><div class="rosefloat" data-rose="225"></div></div></section>
+  <section class="dock">
+    <div class="card"><div data-for="course" data-form="course"></div><div data-for="arrive" data-form="arrive"></div><div data-for="gc" data-form="gc"></div></div>
+    <div class="card"><div data-for="course" data-result="course"></div><div data-for="arrive" data-result="arrive"></div><div data-for="gc" data-result="gc"></div></div>
+  </section>
+  <section class="tablerow" data-for="gc"><div data-wp id="src"></div><div class="exports"><button class="ghost" type="button">Export CSV</button><button class="ghost" type="button">Export GPX</button></div></section>
+  <div class="foot"><span>Schematic view. Distances and courses come from the calculators.</span><a href="about.html">About</a></div>
+</div>
+<script src="shared.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const D=Math.PI/180,mer=l=>Math.log(Math.tan(Math.PI/4+l*D/2)),W=900,H=560;
+  const dm=(s)=>{const m=s.match(/(\d+)°(\d+\.\d)′\s*([NSEW])/);const v=+m[1]+ +m[2]/60;return 'SW'.includes(m[3])?-v:v};
+  const pos=(lat,lon)=>[(lon+24.2)/22*100,(0.5-(mer(lat)-mer(35.66))/(22*D)/(H/W))*100];
+  const rows=[...document.querySelectorAll('#src tbody tr')].map(r=>[...r.children].map(c=>c.textContent));
+  const pin=(lat,lon,h,tag)=>{const [x,y]=pos(lat,lon);return `<div class="pin" style="left:${x}%;top:${y}%;--h:${h}px"><i class="beam"></i><i class="tip"></i>${tag?`<div class="tag">${tag}</div>`:''}</div>`};
+  let html='';
+  rows.forEach((r,i)=>{if(i>0&&i<rows.length-1)html+=`<div data-for="gc">${pin(dm(r[1]),dm(r[2]),34,'')}</div>`});
+  html+=pin(38.6917,-9.4167,120,'Cascais<small>Departure</small>');
+  html+=pin(32.6333,-16.9083,120,'Funchal<small>Arrival</small>');
+  document.getElementById('plane').insertAdjacentHTML('beforeend',html);
+});
+</script></body></html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 5 · Guided</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding:26px 28px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.ask{font-size:34px;line-height:1.15;max-width:640px;margin-bottom:20px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px}
+.choice{text-align:left;background:var(--shoal);border:1.5px solid var(--rule);border-radius:10px;padding:16px 18px;display:grid;gap:4px}
+.choice b{font-family:var(--serif);font-size:18px}
+.choice span{font-size:13.5px;color:var(--ink-soft)}
+.choice.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.choice.on span{color:var(--paper);opacity:.8}
+.flow{display:grid;grid-template-columns:minmax(300px,380px) 56px 1fr;gap:0;align-items:start}
+.arrow{align-self:center;justify-self:center;font-size:28px;color:var(--magenta);font-family:var(--serif)}
+.card{border-top:3px solid var(--ink);padding-top:14px}
+.card h2{margin-bottom:14px;font-size:17px}
+.card .num-badge{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 13px var(--sans);margin-right:8px}
+.chart2{margin-top:26px;display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:end}
+@media(max-width:900px){.choices{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.arrow{display:none}.chart2{grid-template-columns:1fr}}
+</style></head>
+<body data-start="course">
+<div class="mk"><span><b>Mockup 5 of 5 · Guided.</b> Starts from the question a sailor is asking. Pick it, fill it in, read the answer.</span><a href="index.html">All mockups</a></div>
+<div class="wrap">
+  <div class="top"><h1>Navigation suite</h1><button class="theme" type="button">Night mode</button></div>
+  <h2 class="ask">What do you need to work out?</h2>
+  <div class="choices" role="group" aria-label="Question">
+    <button class="choice" data-pick="course" type="button"><b>Which way, and how far?</b><span>I have two positions and want the course and distance.</span></button>
+    <button class="choice" data-pick="arrive" type="button"><b>Where will I end up?</b><span>I know my course and distance and want the arrival position.</span></button>
+    <button class="choice" data-pick="gc" type="button"><b>What is the shortest route?</b><span>I want the great circle, split into waypoints.</span></button>
+  </div>
+  <div class="flow">
+    <div class="card"><h2><span class="num-badge">1</span>Enter what you know</h2>
+      <div data-for="course" data-form="course"></div><div data-for="arrive" data-form="arrive"></div><div data-for="gc" data-form="gc"></div></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="card"><h2><span class="num-badge">2</span>Read the answer</h2>
+      <div data-for="course" data-result="course"></div><div data-for="arrive" data-result="arrive"></div><div data-for="gc" data-result="gc"></div></div>
+  </div>
+  <div class="chart2"><div><div data-chart="760x340"></div><div class="legend" style="margin-top:8px"><span><i></i>Rhumb line</span><span><i class="g"></i>Great circle</span></div></div><div data-rose="225"></div></div>
+</div>
+<script src="shared.js"></script></body></html>

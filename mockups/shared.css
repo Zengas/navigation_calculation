@@ -1,0 +1,103 @@
+/* Navigation Suite v2 — mockup design system
+   Language: Admiralty paper chart. Sea tints, buff land, ink navy, chart magenta.
+   Lettering: italic serif for place and water names, grotesque for controls. */
+:root{
+  --paper:#EFF4F2;      /* chart paper */
+  --shoal:#D3E6EC;      /* shallow-water tint */
+  --deep:#B4D3E0;       /* deeper-water tint */
+  --land:#EBDFB6;       /* buff land */
+  --ink:#12283C;        /* navy ink */
+  --ink-soft:#4B6073;
+  --rule:#9DB8C6;
+  --magenta:#B01E6A;    /* navigation marks */
+  --on-magenta:#fff;
+  --field:#fff;
+  --serif:'Literata',Georgia,serif;
+  --sans:'Hanken Grotesk',system-ui,sans-serif;
+}
+html.night{
+  --paper:#140808; --shoal:#1d0c0c; --deep:#260f0e; --land:#2a1612;
+  --ink:#FF7A66; --ink-soft:#C0594B; --rule:#5a2824; --magenta:#FF4A7D;
+  --on-magenta:#140808; --field:#0d0505;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--sans);transition:background .25s,color .25s}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+h1{font-size:26px}h2{font-size:20px}h3{font-size:16px}
+.muted{color:var(--ink-soft)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* mockup label strip */
+.mk{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 16px;background:var(--ink);color:var(--paper);font-size:13px}
+.mk a{color:inherit}
+.mk b{font-weight:600}
+
+/* theme toggle + segmented buttons */
+.theme{border:1px solid var(--rule);background:transparent;border-radius:999px;padding:5px 14px;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 11px;font-weight:600;font-size:13px}
+.seg button.on{background:var(--ink);color:var(--paper)}
+
+/* coordinate field */
+.coord{border:0;padding:0;margin:0 0 14px}
+.coord legend{font-family:var(--serif);font-style:italic;font-size:15px;padding:0;margin-bottom:6px;color:var(--ink-soft)}
+.coord .row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.coord .row>span.axis{width:78px;font-size:13px;color:var(--ink-soft)}
+.coord input,.field input{background:var(--field);border:1px solid var(--rule);border-radius:5px;padding:7px 8px;color:var(--ink);font:600 16px var(--sans);font-variant-numeric:tabular-nums;width:64px;text-align:right}
+.coord input.min{width:84px}
+.coord .unit{color:var(--ink-soft)}
+.field{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.field label{width:78px;font-size:13px;color:var(--ink-soft)}
+.field input{width:64px}
+.field input.w{width:84px}
+
+.go{background:var(--magenta);color:var(--on-magenta);border:0;border-radius:6px;padding:11px 22px;font-weight:700;font-size:15px}
+.go:hover{filter:brightness(1.08)}
+.ghost{background:transparent;border:1px solid var(--ink);border-radius:6px;padding:10px 18px;font-weight:600}
+
+/* readouts */
+.read{display:grid;gap:2px}
+.read .v{font-family:var(--serif);font-size:44px;line-height:1.05;font-weight:600;font-variant-numeric:tabular-nums lining-nums}
+.read .v small{font-size:20px;font-weight:400;margin-left:4px;color:var(--ink-soft)}
+.read .k{font-size:13px;color:var(--ink-soft)}
+.read.mag .v{color:var(--magenta)}
+table.wp{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+table.wp th{font-weight:600;font-size:12px;color:var(--ink-soft);text-align:left;padding:5px 8px;border-bottom:1.5px solid var(--ink)}
+table.wp td{padding:6px 8px;border-bottom:1px solid var(--rule);font-size:14px}
+table.wp td:first-child{font-family:var(--serif);font-style:italic;color:var(--ink-soft)}
+.note{font-family:var(--serif);font-style:italic;color:var(--ink-soft);font-size:14px}
+
+/* chart */
+.chart{display:block;width:100%;height:auto;background:var(--shoal);border:1.5px solid var(--ink)}
+.chart .grat{stroke:var(--rule);stroke-width:.8}
+.chart .lab{font:italic 11px var(--serif);fill:var(--ink-soft)}
+.chart .land{fill:var(--land);stroke:var(--ink);stroke-width:1}
+.chart .rh{stroke:var(--ink);stroke-width:2;fill:none}
+.chart .gc{stroke:var(--magenta);stroke-width:2;fill:none;stroke-dasharray:7 5}
+.chart .pt{fill:var(--paper);stroke:var(--magenta);stroke-width:2.5}
+.chart .place{font:italic 600 14px var(--serif);fill:var(--ink)}
+.rose{width:100%;height:auto;display:block}
+.rose .ring{fill:none;stroke:var(--ink);stroke-width:1.2}
+.rose .tick{stroke:var(--ink);stroke-width:1}
+.rose .card{font:600 13px var(--serif);fill:var(--ink);text-anchor:middle}
+.rose .needle{fill:var(--magenta)}
+.rose .tail{fill:var(--ink-soft)}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--ink-soft);align-items:center}
+.legend i{display:inline-block;width:26px;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin-right:6px}
+.legend i.g{border-top:2px dashed var(--magenta)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:820px){.coord .row>span.axis{width:60px}}
+
+.scroll{max-height:232px;overflow:auto;border:1px solid var(--rule)}
+.scroll table.wp th{position:sticky;top:0;background:var(--paper)}
+.rose-cap{text-align:center;font-size:13px;color:var(--ink-soft);margin-top:2px}
+.rose-cap b{color:var(--magenta);font-weight:700}
+
+.gcres{display:grid;gap:14px;grid-template-rows:auto auto 1fr;flex:1}
+.gcres .scroll.bottom{align-self:end}
+.scroll{max-height:200px}
+button.theme{min-width:108px;text-align:center}

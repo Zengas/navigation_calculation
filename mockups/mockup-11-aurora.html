@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 11 · Aurora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="layout-core.css"><link rel="stylesheet" href="futuro.css">
+<style>
+
+:root{--paper:#0E0B26;--shoal:#150F40;--deep:#1D1658;--land:#2A2370;--ink:#ECE9FF;--ink-soft:#A39CD6;--rule:#3A3485;--magenta:#9A86FF;--on-magenta:#0E0B26;--field:#0A0820;--gc:#5CF2D6;--grad:linear-gradient(90deg,#5CF2D6,#9A86FF 55%,#FF7ACB);--serif:'Bricolage Grotesque',sans-serif;--sans:'Hanken Grotesk',sans-serif}
+html.night{--gc:var(--magenta);--grad:linear-gradient(var(--magenta),var(--magenta))}
+body{background:radial-gradient(900px 420px at 12% -8%,rgba(92,242,214,.16),transparent 70%),radial-gradient(900px 480px at 100% 0,rgba(154,134,255,.2),transparent 70%),var(--paper);background-attachment:fixed}
+html.night body{background:var(--paper)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;padding:8px 0 20px}
+.head h1{font-size:54px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.head p{margin:0;color:var(--ink-soft);max-width:30ch;text-align:right}
+.line{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,212px));gap:12px}
+.modes button{text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--rule);border-radius:16px;padding:12px 16px;display:grid;gap:2px;color:var(--ink)}
+.modes button b{font:600 16px var(--serif)}.modes button span{font-size:12.5px;color:var(--ink-soft)}
+.modes button.on{border-color:transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,var(--grad) border-box;border:1.5px solid transparent;box-shadow:0 0 26px rgba(154,134,255,.35)}
+.tools{padding-bottom:6px}
+.read .v{font-size:60px;font-weight:800;letter-spacing:-.03em}
+.gcres .read .v{font-size:42px}
+.read.mag .v{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.read .v small{-webkit-text-fill-color:var(--ink-soft);font-weight:400}
+.go{border-radius:999px;background:var(--grad);color:#0E0B26;padding:12px 28px;box-shadow:0 8px 28px rgba(154,134,255,.4)}
+html.night .go{box-shadow:none}
+.ghost{border-radius:999px;border-color:var(--rule);color:var(--ink)}
+.coord input,.field input{border-radius:10px}
+.chart{border:1px solid var(--rule);border-radius:26px;box-shadow:0 0 60px rgba(154,134,255,.18)}
+.chart .rh{filter:drop-shadow(0 0 4px rgba(236,233,255,.5))}.chart .gc{stroke-width:2.6;filter:drop-shadow(0 0 7px rgba(92,242,214,.9))}
+html.night .chart .gc{filter:none}
+.scroll{border-radius:12px;border-color:var(--rule)}
+
+</style></head>
+<body data-start="course">
+<div class="mk"><span><b>Mockup 11 · Aurora.</b> Deep indigo night sky. Large tab cards with a caption, gradient numerals, glowing route.</span><a href="index.html">All mockups</a></div>
+<div class="app">
+<header class="head"><h1>Navigation suite</h1><p>Course, arrival point and great circle on the WGS84 ellipsoid.</p></header>
+  <div class="line"><nav class="modes" aria-label="Calculators"><button data-pick="course" type="button"><b>Course and distance</b><span>Between two positions</span></button><button data-pick="arrive" type="button"><b>Arrival point</b><span>From course and distance</span></button><button data-pick="gc" type="button"><b>Great circle</b><span>Shortest route, in legs</span></button></nav><div class="tools"><span class="muted">WGS84</span><button class="theme" type="button">Night mode</button><a class="theme" href="math.html">Math used</a></div></div>
+  <div class="body">
+    <div class="side"><div data-for="course" data-form="course"></div><div data-for="arrive" data-form="arrive"></div><div data-for="gc" data-form="gc"></div></div>
+    <div class="answer">
+      <div class="res"><div data-for="course" data-result="course"></div><div data-for="arrive" data-result="arrive"></div><div data-for="gc" data-result="gc"></div></div>
+      <div class="aside"><div class="rose-wrap" data-rose="225"></div>
+        <div class="exports" data-for="gc"><button class="ghost" type="button">Export CSV</button><button class="ghost" type="button">Export GPX</button></div></div>
+    </div>
+  </div>
+  <div class="wide"><div data-chart="1000x500"></div><div class="legend under"><span><i></i>Rhumb line</span><span><i class="g"></i>Great circle</span><a class="about" href="about.html">About</a></div></div>
+</div>
+<script src="shared.js"></script></body></html>

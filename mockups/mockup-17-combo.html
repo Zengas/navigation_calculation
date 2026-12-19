@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 17 · Combo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;500;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="futuro.css">
+<style>
+:root{--paper:#EEF6FA;--shoal:rgba(176,230,244,.78);--deep:#9ED6E6;--land:#FFFFFF;--ink:#0A2540;--ink-soft:#4F6B80;--rule:#B5D3E0;--magenta:#0097BD;--on-magenta:#fff;--field:#fff;--gc:#FF6A3D;--cy:#14C8EA;--scopebg:#D4EEF6;--serif:'Urbanist',sans-serif;--sans:'Hanken Grotesk',sans-serif;--card:rgba(255,255,255,.78)}
+html.night{--shoal:rgba(40,12,10,.85);--gc:var(--magenta);--cy:var(--magenta);--card:rgba(20,8,8,.85);--scopebg:#1d0c0c}
+body{background:radial-gradient(1000px 560px at 50% 0,#FFFFFF 0,transparent 70%),linear-gradient(#F4FAFD,#DCEDF4) fixed}
+html.night body{background:var(--paper)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 28px 40px}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.hd h1{font:300 30px var(--serif);letter-spacing:-.01em}
+.tools{display:flex;gap:12px;align-items:center;justify-content:flex-end}.tools a.theme{text-decoration:none;color:inherit;display:inline-block}
+.modes{display:inline-flex;background:var(--card);border-radius:999px;padding:4px;border:1px solid var(--rule)}
+.modes button{border:0;background:transparent;border-radius:999px;padding:9px 20px;font:600 14px var(--sans);color:var(--ink-soft);white-space:nowrap}
+.modes button.on{background:var(--ink);color:var(--paper)}
+.viewbar{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}
+.views{display:inline-flex;gap:4px}
+.views button{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:7px 18px;font:600 13px var(--sans);color:var(--ink-soft)}
+.views button.on{background:var(--magenta);border-color:var(--magenta);color:var(--on-magenta)}
+.viewnote{font-size:13px;color:var(--ink-soft)}
+.stage{position:relative;min-height:590px}
+.rosecard{position:absolute;right:16px;top:16px;width:150px;z-index:3;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:10px 10px 6px;backdrop-filter:blur(8px)}
+.rosecard .rose-cap{text-align:center;color:var(--ink-soft)}
+/* flat chart */
+.flat .chart{border:0;border-radius:24px;box-shadow:0 24px 50px rgba(10,37,64,.14)}
+.flat .chart .grat{stroke:rgba(20,200,234,.4)}.flat .chart .land{stroke:#0A2540}
+.flat .chart .rh{stroke:#0A2540;stroke-width:2.6}.flat .chart .gc{stroke:var(--gc);stroke-width:2.6;stroke-dasharray:8 6}
+.flat .chart .pt{stroke:var(--gc);fill:#fff}
+/* scope */
+.scopeview{display:grid;place-items:center;min-height:590px;background:var(--card);border:1px solid var(--rule);border-radius:24px}
+.scopeview svg{width:560px;max-width:100%;height:auto;display:block}
+.scope .ring{fill:none;stroke:rgba(10,37,64,.22);stroke-width:1}
+html.night .scope .ring{stroke:rgba(255,120,100,.3)}
+.scope .rim{fill:var(--scopebg);stroke:var(--magenta);stroke-width:1.6}
+.scope .tick{stroke:var(--ink-soft);stroke-width:1}
+.scope .lbl{font:600 12px var(--sans);fill:var(--ink-soft);text-anchor:middle}
+.scope .rl{font:500 10.5px var(--sans);fill:var(--ink-soft)}
+.scope .land{fill:var(--land);stroke:var(--ink);stroke-width:1.1}
+html.night .scope .land{fill:#2a1612}
+.scope .gcl{stroke:var(--gc);stroke-width:2.6}
+.scope .rhl{stroke:var(--ink);stroke-width:2.2;fill:none;stroke-dasharray:6 4}
+.scope .wp{fill:#fff;stroke:var(--gc);stroke-width:2}
+.scope .pt{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.scope .name{font:700 15px var(--sans);fill:var(--ink)}
+.scope .sweep{transform-origin:300px 300px;animation:spin 10s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* 3D */
+.view3d{position:relative;perspective:1500px;height:590px}
+.plane{position:absolute;left:50%;top:26px;width:900px;margin-left:-450px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-5deg);transform-origin:50% 60%;background:rgba(255,255,255,.4);box-shadow:0 70px 70px -10px rgba(0,70,100,.3);border:1px solid rgba(20,200,234,.55)}
+.plane .chart{border:0;display:block}
+.plane .chart .grat{stroke:rgba(20,200,234,.38)}.plane .chart .lab{fill:#4F6B80}.plane .chart .land{stroke:#0A2540;stroke-width:1.2}
+.plane .chart .rh{stroke:#0A2540;stroke-width:3}.plane .chart .gc{stroke:var(--gc);stroke-width:3;stroke-dasharray:none}
+.plane .chart .pt,.plane .chart .place{display:none}
+.pin{position:absolute;width:0;height:0;transform-style:preserve-3d}
+.pin .beam{position:absolute;left:-1px;bottom:0;width:2px;height:var(--h);transform-origin:50% 100%;transform:rotateX(-90deg);background:linear-gradient(to top,rgba(20,200,234,0),var(--cy))}
+.pin .tip{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--cy);transform:translateZ(var(--h)) rotateX(-58deg);box-shadow:0 0 14px var(--cy)}
+.pin .tag{position:absolute;left:0;top:0;transform:translateZ(calc(var(--h) + 8px)) rotateX(-58deg) translate(-50%,-100%);background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:7px 12px;white-space:nowrap;font:600 14px var(--sans);color:var(--ink);box-shadow:0 8px 20px rgba(10,37,64,.15);text-align:center;line-height:1.25}
+.pin .tag small{display:block;font-weight:400;color:var(--ink-soft);font-size:12px}
+/* shared parts */
+.legend{gap:18px}.legend i.g{border-top-color:var(--gc)}
+.dock{align-items:stretch;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:22px 26px;backdrop-filter:blur(10px)}
+.read .v{font-weight:300;font-size:50px}.read.mag .v{color:var(--magenta)}
+.go{border-radius:999px;padding:12px 30px;box-shadow:0 10px 24px rgba(0,151,189,.32)}html.night .go{box-shadow:none}
+.ghost{border-radius:999px;border-color:var(--ink);background:var(--card)}
+.coord input,.field input{border-radius:10px}
+.gcres .scroll,.gcres>.note{display:none}
+.card.res{display:flex;flex-direction:column}
+.gcres{flex:0 0 auto}
+.dock:has(.gcbottom:not([hidden])){grid-template-columns:392px minmax(0,1fr)}
+.gcres .read .v{font-size:38px}.gcres .read .v small{font-size:15px}.gcres>div:first-child{gap:20px!important}
+.gcbottom table.wp th,.gcbottom table.wp td{white-space:nowrap;padding:6px 7px;font-size:13px}
+.card.res{position:relative}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;align-items:end}
+.pairs .side .read .v{font-size:36px;color:var(--ink-soft)}.pairs .side .read .v small{font-size:14px}
+.pairs.arr .read .v{font-size:38px}.pairs.arr .side .read .v{font-size:30px}
+.subs{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:6px;padding-top:18px;border-top:1px solid var(--rule)}
+.subs .read .v{font-size:30px}.subs .read .v small{font-size:13px}
+.card.res>[data-result=course]:not([hidden]),.card.res>[data-result=arrive]:not([hidden]){flex:1;display:flex;flex-direction:column}
+.card.res>[data-result=course]>div,.card.res>[data-result=arrive]>div{flex:1;display:flex!important;flex-direction:column;gap:18px}
+.card.res>[data-result=course] .note,.card.res>[data-result=arrive] .note{margin-top:auto}
+.exports.top:not([hidden]){display:flex;position:absolute;top:24px;right:26px;gap:10px}
+.exports.top .ghost{padding:10px 20px;font-size:14px;white-space:nowrap}
+.gcbottom{flex:1;display:grid;grid-template-columns:1fr;gap:0;align-items:end;margin-top:-14px;min-height:170px}
+.gcbottom .tw{position:relative;align-self:stretch}
+.gcbottom [data-wp]{position:absolute;inset:0}
+.gcbottom .scroll{display:block;position:absolute;inset:0;max-height:none;background:var(--card);border-radius:14px}
+.tablerow{display:grid;grid-template-columns:1fr 150px;gap:22px;align-items:end;margin-top:22px}
+.tablerow .scroll{background:var(--card);border-radius:16px}.scroll table.wp th{background:#F2F8FB}html.night .scroll table.wp th{background:#140808}
+.exports{display:grid;gap:8px}
+.foot{display:flex;justify-content:space-between;margin-top:18px;color:var(--ink-soft);font-size:13px}.foot a{color:var(--ink)}
+@media(max-width:1000px){.dock{grid-template-columns:1fr}}
+</style></head>
+<body data-start="course">
+<div class="mk"><span><b>Mockup 17 · Combo.</b> Holo's layout with a view switch above the map: Chart (flat, default), Scope, or 3D.</span><a href="index.html">All mockups</a></div>
+<div class="wrap">
+  <header class="hd"><h1>Navigation suite</h1><nav class="modes" aria-label="Calculators"><button data-pick="course" type="button">Course and distance</button><button data-pick="arrive" type="button">Arrival point</button><button data-pick="gc" type="button">Great circle</button></nav>
+    <div class="tools"><span class="muted">WGS84</span><button class="theme" type="button">Night mode</button><a class="theme" href="math.html">Math used</a></div></header>
+
+  <div class="viewbar"><div class="views" role="group" aria-label="Map view"><button data-view="chart" type="button">Chart</button><button data-view="scope" type="button">Scope</button><button data-view="3d" type="button">3D</button></div>
+    <div class="viewnote"><span data-v="chart" class="legend"><span><i></i>Rhumb line</span><span><i class="g"></i>Great circle</span></span><span data-v="scope" hidden>Rings every 100 NM. The rhumb line leaves at 219.7°, the great circle at 222.3°.</span><span data-v="3d" hidden>Schematic view. Positions stand up as beams.</span></div></div>
+
+  <section class="stage">
+    <div class="rosecard" data-v="chart 3d" data-rose="219.7"></div>
+    <div class="view flat" data-v="chart"><div data-chart="1000x520"></div></div>
+    <div class="view scopeview" data-v="scope" hidden><div class="scope"><svg id="scope" viewBox="-12 -12 624 624" role="img" aria-label="Scope centred on Aveiro: Funchal lies at bearing 222.3 degrees, 623 nautical miles"></svg></div></div>
+    <div class="view view3d" data-v="3d" hidden><div class="plane" id="plane"><div data-chart="900x560"></div></div></div>
+  </section>
+
+  <section class="dock">
+    <div class="card"><div data-for="course" data-form="course"></div><div data-for="arrive" data-form="arrive"></div><div data-for="gc" data-form="gc"></div></div>
+    <div class="card res"><div data-for="course" data-result="course"></div><div data-for="arrive" data-result="arrive"></div><div data-for="gc" data-result="gc"></div>
+      <div class="gcbottom" data-for="gc"><div class="tw"><div data-wp id="src"></div></div></div>
+      <div class="exports top" data-for="gc"><button class="ghost" type="button">Export CSV</button><button class="ghost" type="button">Export GPX</button></div></div>
+  </section>
+  <div class="foot"><span>Rhumb line and great circle on the WGS84 ellipsoid.</span><a href="about.html">About</a></div>
+</div>
+<script src="coast17.js"></script>
+<script src="shared17.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  /* ---- view switch ---- */
+  const setView=v=>{document.querySelectorAll('[data-v]').forEach(e=>e.toggleAttribute('hidden',!e.dataset.v.split(' ').includes(v)));
+    document.querySelectorAll('[data-view]').forEach(b=>{const on=b.dataset.view===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+  setView('chart');
+
+  /* ---- 3D pins ---- */
+  const D=Math.PI/180,mer=l=>Math.log(Math.tan(Math.PI/4+l*D/2)),W=900,H=560;
+  const dm=s=>{const m=s.match(/(\d+)°(\d+\.\d)′\s*([NSEW])/);const v=+m[1]+ +m[2]/60;return 'SW'.includes(m[3])?-v:v};
+  const pos=(lat,lon)=>[(lon+24.2)/22*100,(0.5-(mer(lat)-mer(36.6))/(22*D)/(H/W))*100];
+  const rows=[...document.querySelectorAll('#src tbody tr')].map(r=>[...r.children].map(c=>c.textContent));
+  const pin=(lat,lon,h,tag)=>{const [x,y]=pos(lat,lon);return `<div class="pin" style="left:${x}%;top:${y}%;--h:${h}px"><i class="beam"></i><i class="tip"></i>${tag?`<div class="tag">${tag}</div>`:''}</div>`};
+  let html='';
+  rows.forEach((r,i)=>{if(i>0&&i<rows.length-1)html+=`<div data-for="gc">${pin(dm(r[1]),dm(r[2]),34,'')}</div>`});
+  html+=pin(40.64,-8.65,120,'Aveiro<small>Departure</small>')+pin(32.6333,-16.9083,120,'Funchal<small>Arrival</small>');
+  document.getElementById('plane').insertAdjacentHTML('beforeend',html);
+
+  /* ---- scope (azimuthal equidistant, centred on the departure) ---- */
+  const NM=3440.065,C=300,R=272,RANGE=700,P1=40.64*D,L1=-8.65*D;
+  const polar=(lat,lon)=>{const p=lat*D,dl=lon*D-L1,a=Math.sin((p-P1)/2)**2+Math.cos(P1)*Math.cos(p)*Math.sin(dl/2)**2;
+    return {r:2*Math.asin(Math.sqrt(a))*NM,az:Math.atan2(Math.sin(dl)*Math.cos(p),Math.cos(P1)*Math.sin(p)-Math.sin(P1)*Math.cos(p)*Math.cos(dl))}};
+  const xy=(r,az)=>[C+r/RANGE*R*Math.sin(az),C-r/RANGE*R*Math.cos(az)];
+  const pp=(lat,lon)=>{const q=polar(lat,lon);return xy(q.r,q.az)};
+  let s='<defs><radialGradient id="sw" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(300 300) scale(272)"><stop offset="0" stop-color="var(--magenta)" stop-opacity="0"/><stop offset="1" stop-color="var(--magenta)" stop-opacity=".22"/></radialGradient><clipPath id="clip"><circle cx="300" cy="300" r="272"/></clipPath></defs>';
+  s+='<circle class="rim" cx="300" cy="300" r="286"/><circle cx="300" cy="300" r="272" fill="var(--scopebg)"/>';
+  const dpath=window.COAST.map(r=>'M'+r.map(c=>pp(c[1],c[0]).map(v=>v.toFixed(1)).join(' ')).join(' L')+' Z').join(' ');
+  s+=`<g clip-path="url(#clip)"><path class="land" d="${dpath}"/>`;
+  for(let n=1;n<=7;n++)s+=`<circle class="ring" cx="300" cy="300" r="${n*R/7}"/>`;
+  s+='<line class="ring" x1="300" y1="28" x2="300" y2="572"/><line class="ring" x1="28" y1="300" x2="572" y2="300"/>';
+  const psi=p=>Math.log(Math.tan(Math.PI/4+p/2)),P2=32.6333*D,L2=-16.9083*D;let rh=[];
+  for(let i=0;i<=40;i++){const t=i/40,p=P1+t*(P2-P1),l=L1+(psi(p)-psi(P1))/(psi(P2)-psi(P1))*(L2-L1);rh.push(pp(p/D,l/D))}
+  const AZ=222.3*D,end=xy(623.2,AZ);
+  s+=`<line class="gcl" x1="300" y1="300" x2="${end[0]}" y2="${end[1]}"/><path class="rhl" d="M${rh.map(p=>p.join(' ')).join(' L')}"/><g data-for="gc">`;
+  for(let i=1;i<12;i++){const q=xy(623.2*i/12,AZ);s+=`<circle class="wp" cx="${q[0]}" cy="${q[1]}" r="4"/>`}
+  s+=`</g><g class="sweep"><path d="M300 300 L300 28 A272 272 0 0 0 ${xy(RANGE,-38*D).join(' ')} Z" fill="url(#sw)"/></g></g>`;
+  for(let n=1;n<=7;n++)s+=`<text class="rl" x="304" y="${300-n*R/7+12}">${n*100}</text>`;
+  for(let a=0;a<360;a+=5){const big=a%30===0,r1=286,r2=big?272:278,rr=a*D;
+    s+=`<line class="tick" x1="${C+r1*Math.sin(rr)}" y1="${C-r1*Math.cos(rr)}" x2="${C+r2*Math.sin(rr)}" y2="${C-r2*Math.cos(rr)}"/>`;
+    if(big)s+=`<text class="lbl" x="${C+301*Math.sin(rr)}" y="${C-301*Math.cos(rr)+4}">${String(a).padStart(3,'0')}</text>`}
+  const m=xy(290,AZ),m2=xy(272,AZ);s+=`<line stroke="var(--gc)" stroke-width="4" x1="${m[0]}" y1="${m[1]}" x2="${m2[0]}" y2="${m2[1]}"/>`;
+  s+=`<circle class="pt" cx="300" cy="300" r="7"/><circle class="pt" cx="${end[0]}" cy="${end[1]}" r="7" style="stroke:var(--gc)"/>`;
+  s+=`<text class="name" x="312" y="284">Aveiro</text><text class="name" x="${end[0]+12}" y="${end[1]+22}">Funchal</text>`;
+  document.getElementById('scope').innerHTML=s;
+  document.querySelectorAll('#scope [data-for]').forEach(e=>e.toggleAttribute('hidden',e.dataset.for!==(document.querySelector('[data-pick].on')||{dataset:{pick:'course'}}).dataset.pick));
+});
+</script></body></html>
