@@ -76,3 +76,13 @@ def test_unknown_export_kind_and_bad_request_are_reported(tmp_path):
 def test_unwritable_path_is_reported(tmp_path):
     out = Api(Picker(str(tmp_path / "missing_folder" / "x.csv"))).export("csv", REQ, "A", "B")
     assert out["ok"] is False and out["error"]
+
+
+def test_excel_export_writes_a_semicolon_file_with_its_own_name(tmp_path):
+    target = tmp_path / "x.csv"
+    pick = Picker(str(target))
+    out = Api(pick).export("csv-excel", REQ, "Aveiro", "Santa Cruz das Flores")
+    assert out == {"ok": True, "path": str(target)}
+    assert pick.asked == ["Aveiro_to_Santa_Cruz_das_Flores_Excel.csv"]
+    first = target.read_bytes().split(b"\r\n")[1]
+    assert first == b"0;40,640000;-8,650000;0,00;273,4"

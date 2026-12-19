@@ -57,3 +57,48 @@ def test_gpx_escapes_special_characters_in_names():
 
 def test_gpx_has_no_timestamps_so_the_output_is_repeatable():
     assert waypoints_gpx(ROWS, "A", "B") == waypoints_gpx(ROWS, "A", "B")
+
+
+# ---- Excel CSV (semicolon separator, decimal comma, as Portuguese Excel expects) ----
+
+def test_excel_csv_uses_semicolons_and_decimal_commas():
+    text = waypoints_csv(ROWS, excel=True)
+    lines = text.split("\r\n")
+    assert lines[0] == "Leg;Latitude (deg);Longitude (deg);Run (NM);Course (deg)"
+    assert lines[1] == "0;40,640000;-8,650000;0,00;273,4"
+    assert all(line.count(";") == 4 for line in lines if line)
+    assert "." not in "".join(lines[1:])
+
+
+def test_excel_csv_has_the_same_rows_and_values_as_the_plain_csv():
+    plain = list(csv.reader(io.StringIO(waypoints_csv(ROWS))))
+    excel = list(csv.reader(io.StringIO(waypoints_csv(ROWS, excel=True)), delimiter=";"))
+    assert len(excel) == len(plain) == 14
+    for p, e in zip(plain[1:], excel[1:]):
+        assert [float(x) for x in p] == [float(x.replace(",", ".")) for x in e]
+
+
+def test_plain_csv_is_unchanged_by_the_excel_option_existing():
+    assert waypoints_csv(ROWS) == waypoints_csv(ROWS, excel=False)
+    assert ";" not in waypoints_csv(ROWS)
+
+
+# ---- GPX readability and description ----
+
+def test_gpx_is_indented_over_many_lines():
+    text = waypoints_gpx(ROWS, "Aveiro", "Santa Cruz das Flores")
+    assert text.count("\n") > 30
+    assert "\n    <rtept " in text or "\n  <rtept " in text
+
+
+def test_gpx_route_has_a_description_with_distance_and_legs():
+    root = ET.fromstring(waypoints_gpx(ROWS, "Aveiro", "Santa Cruz das Flores"))
+    assert root.find("g:rte/g:desc", NS).text == "Great circle, 1037.9 NM in 12 legs"
+    names = [c.tag.split("}")[1] for c in root.find("g:rte", NS)][:2]
+    assert names == ["name", "desc"]          # GPX 1.1 order: name, then desc, then points
+
+
+def test_gpx_description_uses_the_singular_for_one_leg():
+    one = compute({"mode": "gc", "dep": AVEIRO, "arr": SANTA_CRUZ, "legs": 1})["waypoints"]
+    root = ET.fromstring(waypoints_gpx(one, "A", "B"))
+    assert root.find("g:rte/g:desc", NS).text == "Great circle, 1037.9 NM in 1 leg"

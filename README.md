@@ -8,7 +8,7 @@ Version 2 is a Windows app. Every result uses the WGS84 ellipsoid, the same eart
 
 - **Course and distance.** Course to steer and distance along a rhumb line (constant course) between two positions, with the reciprocal course, passage time at your speed, and the great circle for comparison.
 - **Arrival point.** Where you arrive, given a starting position, a course and a distance.
-- **Great circle.** The shortest route between two positions, split into 1 to 100 legs with the position and course at each point. Export the table as CSV or as a GPX route.
+- **Great circle.** The shortest route between two positions, split into 1 to 100 legs with the position and course at each point. Export the table as CSV, as a CSV for Excel (semicolons and decimal commas, which Excel expects with Portuguese regional settings), or as a GPX route.
 - **Chart, Scope and 3D views.** Click the chart to place points, drag a pin to move it, zoom and pan. Offline Natural Earth coastlines are built in.
 - **Routes.** Save named routes and reopen them. Recent routes are kept for you.
 - **Paste coordinates.** Degrees and decimal minutes, degrees minutes seconds, or decimal degrees, with N/S/E/W letters or signs.
