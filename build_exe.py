@@ -1,4 +1,4 @@
-"""Builds dist/NavigationSuite-<version>.exe with PyInstaller.
+"""Builds dist/NavigationSuite-v<version>.exe with PyInstaller (for example NavigationSuite-v2.0.3.exe).
 
 Run from the project folder:  python build_exe.py
 The version comes from navsuite/__init__.py, so the file name and the Windows file
@@ -28,7 +28,7 @@ def version_tuple(version):
 
 
 def exe_name(version):
-    return f"NavigationSuite-{version}"
+    return f"NavigationSuite-v{version}"
 
 
 def version_file_text(version):

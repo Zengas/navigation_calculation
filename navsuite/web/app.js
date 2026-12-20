@@ -95,12 +95,22 @@ function setNeedle(b){$$('[data-rose]').forEach(e=>{const g=$('.needle-g',e);if(
 /* ---------- map overlay (chart + 3D plane) ---------- */
 const merS=l=>Math.log(Math.tan(Math.PI/4+l*D/2));
 const proj=(w,h)=>{const k=w/(22*D),mc=merS(36.6);return{X:lon=>(lon+24.2)*w/22,Y:lat=>h/2-(merS(lat)-mc)*k,inv:(x,y)=>({lat:(2*Math.atan(Math.exp(mc+(h/2-y)/k))-Math.PI/2)/D,lon:x*22/w-24.2})}};
+/* A route may cross the 180° meridian. The chart repeats sideways, so every longitude of the route is
+   shifted by whole turns to sit next to the departure (which sits on the copy nearest the view centre).
+   The route then draws as one continuous line, the short way round. */
+const nearLon=(lon,ref)=>ref+wrap(lon-ref);
+function unwrapRoute(ref){
+  const d=nearLon(state.dep.lon,ref);let prev=d;const walk=lon=>(prev=nearLon(lon,prev));
+  const path=dv.path?dv.path.map(p=>walk(p.lon)):[];
+  prev=d;const rows=dv.rows?dv.rows.map(r=>walk(r.lon)):[];
+  return{dep:d,arr:nearLon(state.arr.lon,d),path,rows};
+}
 function drawOverlay(svg,w,h,pins,PP,prefix){
-  const P=PP||proj(w,h),s=state,{gc,path}=dv,pt=p=>[P.X(p.lon),P.Y(p.lat)];
-  const a=pt(s.dep),b=pt(s.arr),inView=q=>q[0]>-40&&q[0]<w+40&&q[1]>-40&&q[1]<h+40;
-  let o=`<path class="gc" d="M${path.map(p=>pt(p).map(v=>v.toFixed(1)).join(' ')).join(' L')}"/><line class="rh" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
+  const P=PP||proj(w,h),s=state,{gc,path}=dv,R=unwrapRoute(P.cx!=null?P.cx:s.dep.lon);
+  const a=[P.X(R.dep),P.Y(s.dep.lat)],b=[P.X(R.arr),P.Y(s.arr.lat)],inView=q=>q[0]>-40&&q[0]<w+40&&q[1]>-40&&q[1]<h+40;
+  let o=`<path class="gc" d="M${path.map((p,i)=>[P.X(R.path[i]),P.Y(p.lat)].map(v=>v.toFixed(1)).join(' ')).join(' L')}"/><line class="rh" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
   if(pins){
-    if(curMode()==='gc')dv.rows.slice(1,-1).forEach(r=>{const q=pt(r);o+=`<circle class="wpt" cx="${q[0]}" cy="${q[1]}" r="4"/>`});
+    if(curMode()==='gc')dv.rows.slice(1,-1).forEach((r,i)=>{const q=[P.X(R.rows[i+1]),P.Y(r.lat)];o+=`<circle class="wpt" cx="${q[0]}" cy="${q[1]}" r="4"/>`});
     const ds=b[0]>=a[0]?-1:1,lab=(q,t,side)=>{if(q[0]+side*100<20||q[0]+side*100>w-20)side=-side;return `<text class="place" x="${q[0]+side*14}" y="${Math.min(h-8,Math.max(18,q[1]+5))}" text-anchor="${side<0?'end':'start'}">${t}</text>`};
     o+=lab(a,s.depName||'Departure',ds)+lab(b,s.arrName||'Arrival',-ds);
     o+=`<g data-pin="dep"><circle class="hit" cx="${a[0]}" cy="${a[1]}" r="20"/><circle class="pinc dep" cx="${a[0]}" cy="${a[1]}" r="8"/></g><g data-pin="arr"><circle class="hit" cx="${b[0]}" cy="${b[1]}" r="20"/><circle class="pinc arr" cx="${b[0]}" cy="${b[1]}" r="8"/></g>`;
@@ -112,10 +122,10 @@ function drawOverlay(svg,w,h,pins,PP,prefix){
 const mm=lat=>merS(Math.max(-85,Math.min(85,lat)))/D;
 const DEF={cx:-13.2,cy:mm(36.6),k:1000/22},KMIN=2.8,KMAX=3200,FW=1000,FH=520;
 let view={...DEF},noFit=false;
-const mkP=(vw,W,H)=>({X:lon=>(lon-vw.cx)*vw.k+W/2,Y:lat=>H/2-(mm(lat)-vw.cy)*vw.k,inv:(x,y)=>({lat:(2*Math.atan(Math.exp((vw.cy+(H/2-y)/vw.k)*D))-Math.PI/2)/D,lon:vw.cx+(x-W/2)/vw.k}),k:vw.k});
+const mkP=(vw,W,H)=>({X:lon=>(lon-vw.cx)*vw.k+W/2,Y:lat=>H/2-(mm(lat)-vw.cy)*vw.k,inv:(x,y)=>({lat:(2*Math.atan(Math.exp((vw.cy+(H/2-y)/vw.k)*D))-Math.PI/2)/D,lon:vw.cx+(x-W/2)/vw.k}),k:vw.k,cx:vw.cx});
 const vp=()=>mkP(view,FW,FH);
 let planeView={...DEF};
-const clampView=()=>{view.k=Math.max(KMIN,Math.min(KMAX,view.k));view.cy=Math.max(-175,Math.min(175,view.cy));view.cx=Math.max(-180,Math.min(180,view.cx))};
+const clampView=()=>{view.k=Math.max(KMIN,Math.min(KMAX,view.k));view.cy=Math.max(-175,Math.min(175,view.cy));view.cx=wrap(view.cx)};      // the world repeats sideways, so the centre wraps instead of stopping at 180°
 function zoomAt(f,sx,sy){const P=vp(),q=P.inv(sx,sy),m=mm(q.lat);view.k*=f;clampView();view.cx=q.lon-(sx-FW/2)/view.k;view.cy=m+(sy-FH/2)/view.k;clampView();drawMaps()}
 /* Map controls (compass, zoom buttons, placement chips) sit on top of the chart. Fitting a route
    keeps both pins and their name labels out from under them. Sizes are in chart units (1000 x 520). */
@@ -132,12 +142,12 @@ function mapInsets(){
   return{l:24,t:bar.length?Math.max(...bar.map(c=>c.y1))+12:24,r:side.length?FW-Math.min(...side.map(c=>c.x0))+16:24,b:56};
 }
 function fitFor(W,H,ins){
-  const pts=[state.dep,state.arr,...(dv.path?[dv.path[32]]:[])];
-  const lons=pts.map(p=>p.lon),ms=pts.map(p=>mm(p.lat));
+  const R=unwrapRoute(state.dep.lon),mid=R.path.length>32?[R.path[32]]:[];   // longitudes unwrapped, so a route over 180° is one span
+  const lons=[R.dep,R.arr,...mid],ms=[state.dep.lat,state.arr.lat,...(mid.length?[dv.path[32].lat]:[])].map(mm);
   const sx=Math.max(Math.max(...lons)-Math.min(...lons),0.3),sy=Math.max(Math.max(...ms)-Math.min(...ms),0.3);
   const cx=(Math.max(...lons)+Math.min(...lons))/2,cy=(Math.max(...ms)+Math.min(...ms))/2;
   if(ins){
-    const n=pinNames(),eastward=state.arr.lon>=state.dep.lon;      // labels sit on the side away from the route
+    const n=pinNames(),eastward=R.arr>=R.dep;      // labels sit on the side away from the route
     const l=14+labelW(eastward?n.dep:n.arr),r=ins.r+14+labelW(eastward?n.arr:n.dep)-16,t=ins.t,b=ins.b;   // east pin's label sits between it and the controls
     const wu=W-l-r,hu=H-t-b;
     if(wu>60&&hu>60){
@@ -150,10 +160,10 @@ function fitFor(W,H,ins){
 function fitRoute(){view=fitFor(FW,FH,mapInsets());clampView()}
 function autoFit(){if(noFit)return;const P=vp(),cr=controlRects(),pad=14,n=pinNames();
   const hidden=(x0,y0,x1,y1)=>x0<pad||x1>FW-pad||y0<pad||y1>FH-pad||cr.some(c=>x0<c.x1+4&&x1>c.x0-4&&y0<c.y1+4&&y1>c.y0-4);
-  const eastward=state.arr.lon>=state.dep.lon;
-  const bad=(p,name,side)=>{const x=P.X(p.lon),y=P.Y(p.lat),w=labelW(name);
+  const R=unwrapRoute(view.cx),eastward=R.arr>=R.dep;
+  const bad=(lon,lat,name,side)=>{const x=P.X(lon),y=P.Y(lat),w=labelW(name);
     return hidden(x-10,y-10,x+10,y+10)||hidden(side<0?x-14-w:x+14,y-12,side<0?x-14:x+14+w,y+12)};
-  if(bad(state.dep,n.dep,eastward?-1:1)||bad(state.arr,n.arr,eastward?1:-1))fitRoute()}
+  if(bad(R.dep,state.dep.lat,n.dep,eastward?-1:1)||bad(R.arr,state.arr.lat,n.arr,eastward?1:-1))fitRoute()}
 let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{autoFit();drawMaps()},150)});
 const lonName=v=>v<0?'W':'E',latName=v=>v<0?'S':'N';
 function gratLabel(v,step,hem){const a=Math.abs(v);if(step>=1)return `${Math.round(a)}°${hem}`;const t=Math.round(a*600)/10,d=Math.floor(t/60+1e-9),m=Math.round((t-d*60)*10)/10;return `${d}°${String(m%1?m.toFixed(1):m).padStart(2,'0')}′${hem}`}
@@ -166,15 +176,16 @@ function drawMap(svg,FW,FH,view,pins,full){
   const lonA=tl.lon,lonB=br.lon,latA=br.lat,latB=tl.lat;
   const step=STEPS.find(x=>x>=90/k)||30;
   let g='';
-  for(let lon=Math.ceil(lonA/step)*step;lon<=lonB;lon+=step){const x=P.X(lon);g+=`<line class="grat" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="0" y2="${FH}"/><text class="lab" x="${(x+4).toFixed(1)}" y="${FH-8}">${gratLabel(lon,step,lonName(lon))}</text>`}
+  for(let lon=Math.ceil(lonA/step)*step;lon<=lonB;lon+=step){const x=P.X(lon);const lw=wrap(lon);g+=`<line class="grat" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="0" y2="${FH}"/><text class="lab" x="${(x+4).toFixed(1)}" y="${FH-8}">${gratLabel(lw,step,Math.abs(lw)===180?'':lonName(lw))}</text>`}
   for(let lat=Math.ceil(latA/step)*step;lat<=latB;lat+=step){const y=P.Y(lat);g+=`<line class="grat" x1="0" x2="${FW}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/>${y<FH-70&&y>14?`<text class="lab" x="8" y="${(y-4).toFixed(1)}">${gratLabel(lat,step,latName(lat))}</text>`:''}`}
-  const vis=r=>{const b=rb(r);return b[1]>=lonA&&b[0]<=lonB&&b[3]>=latA&&b[2]<=latB};
-  const path=rs=>rs.filter(vis).map(r=>'M'+r.map(c=>P.X(c[0]).toFixed(1)+' '+P.Y(c[1]).toFixed(1)).join(' L')+'Z').join(' ');
+  const path=(rs,off=0)=>rs.filter(r=>{const b=rb(r);return b[1]+off>=lonA&&b[0]+off<=lonB&&b[3]>=latA&&b[2]<=latB})
+    .map(r=>'M'+r.map(c=>P.X(c[0]+off).toFixed(1)+' '+P.Y(c[1]).toFixed(1)).join(' L')+'Z').join(' ');
+  const world=[-360,0,360].map(o=>path(window.WORLD,o)).join(' ');       // the world repeats sideways
   const detail=k>=22;let land='';
   if(detail){
     const x0=P.X(DET[0]),x1=P.X(DET[2]),y0=P.Y(DET[3]),y1=P.Y(DET[1]);
-    land+=`<defs><clipPath id="outside" clip-rule="evenodd"><path clip-rule="evenodd" d="M-5000 -5000H6000V6000H-5000Z M${x0} ${y0}H${x1}V${y1}H${x0}Z"/></clipPath></defs><path class="land" clip-path="url(#outside)" d="${path(window.WORLD)}"/><path class="land" d="${path(window.COAST)}"/>`;
-  }else land+=`<path class="land" d="${path(window.WORLD)}"/>`;
+    land+=`<defs><clipPath id="outside" clip-rule="evenodd"><path clip-rule="evenodd" d="M-5000 -5000H6000V6000H-5000Z M${x0} ${y0}H${x1}V${y1}H${x0}Z"/></clipPath></defs><path class="land" clip-path="url(#outside)" d="${world}"/><path class="land" d="${path(window.COAST)}"/>`;
+  }else land+=`<path class="land" d="${world}"/>`;
   if(full&&k>=25&&k<=70){const q=[P.X(-14.6),P.Y(34.4)];g+=`<text class="ocean" x="${q[0]}" y="${q[1]}">ATLANTIC OCEAN</text>`}
   // scale bar
   const nmpx=60*Math.cos(Math.max(-80,Math.min(80,mmInv(view.cy)))*D)/k;
@@ -192,10 +203,10 @@ function drawMaps(){drawFlat();planeView=fitFor(900,560);drawMap(ovP,900,560,pla
 
 function draw3D(){
   const plane=$('#plane');$$('.pin',plane).forEach(p=>p.remove());
-  const P=mkP(planeView,900,560),pos=p=>[P.X(p.lon)/900*100,P.Y(p.lat)/560*100];
-  const pin=(p,h,tag,gcOnly)=>{const[x,y]=pos(p);return `<div class="pin" ${gcOnly?'data-for="gc"':''} style="left:${x}%;top:${y}%;--h:${h}px"><i class="beam"></i><i class="tip"></i>${tag?`<div class="tag">${tag}</div>`:''}</div>`};
-  let h='';dv.rows.slice(1,-1).forEach(r=>h+=pin(r,34,'',true));
-  h+=pin(state.dep,120,`${state.depName||'Departure'}<small>Departure</small>`)+pin(state.arr,120,`${state.arrName||'Arrival'}<small>Arrival</small>`);
+  const P=mkP(planeView,900,560),R=unwrapRoute(planeView.cx),pos=(p,lon)=>[P.X(lon)/900*100,P.Y(p.lat)/560*100];
+  const pin=(p,lon,h,tag,gcOnly)=>{const[x,y]=pos(p,lon);return `<div class="pin" ${gcOnly?'data-for="gc"':''} style="left:${x}%;top:${y}%;--h:${h}px"><i class="beam"></i><i class="tip"></i>${tag?`<div class="tag">${tag}</div>`:''}</div>`};
+  let h='';dv.rows.slice(1,-1).forEach((r,i)=>h+=pin(r,R.rows[i+1],34,'',true));
+  h+=pin(state.dep,R.dep,120,`${state.depName||'Departure'}<small>Departure</small>`)+pin(state.arr,R.arr,120,`${state.arrName||'Arrival'}<small>Arrival</small>`);
   plane.insertAdjacentHTML('beforeend',h);
   $$('.pin[data-for]',plane).forEach(e=>e.toggleAttribute('hidden',e.dataset.for!==curMode()));
 }
@@ -324,7 +335,7 @@ document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('
 /* ---------- map: place, drag, cursor ---------- */
 let target='dep',drag=null,skipClick=false;
 const round=p=>({lat:Math.round(p.lat*600)/600,lon:Math.round(p.lon*600)/600});
-function toLL(e,svg,w,h){const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*w,y=(e.clientY-r.top)/r.height*h;return round((svg===ovF?vp():proj(w,h)).inv(x,y))}
+function toLL(e,svg,w,h){const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*w,y=(e.clientY-r.top)/r.height*h;const p=round((svg===ovF?vp():proj(w,h)).inv(x,y));return{lat:p.lat,lon:wrap(p.lon)}}   // the chart repeats sideways: keep longitude within ±180°
 const svgXY=(e,svg)=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)/r.width*FW,(e.clientY-r.top)/r.height*FH]};
 function applyPoint(which,p){
   const s=state;
@@ -425,7 +436,7 @@ function renderRoutes(){
   $('#savedlist').innerHTML=saved.length?saved.map((r,i)=>`<li><div class="rname">${esc(r.name)}<small>${sub(r)}</small></div><button type="button" class="mini" data-load="s${i}">Load</button><button type="button" class="mini x" data-del="${i}" aria-label="Delete ${esc(r.name)}">×</button></li>`).join(''):'<li class="empty">No saved routes yet. Name the current route and press Save.</li>';
   $('#recentlist').innerHTML=recent.length?recent.map((r,i)=>`<li><div class="rname">${esc(r.depName||fLat(r.dep.lat)+' '+fLon(r.dep.lon))} to ${esc(r.arrName||fLat(r.arr.lat)+' '+fLon(r.arr.lon))}<small>${sub(r)}</small></div><button type="button" class="mini" data-load="r${i}">Load</button></li>`).join(''):'<li class="empty">Routes you calculate appear here.</li>';
 }
-function loadRoute(r){state.dep={...r.dep};state.arr={...r.arr};state.depName=r.depName||'';state.arrName=r.arrName||'';fitRoute();refresh();$('.rpanel').hidden=true;$('.routesbtn').setAttribute('aria-expanded','false');toast(`Loaded ${r.name||'route'}`)}
+function loadRoute(r){state.dep={...r.dep};state.arr={...r.arr};state.depName=r.depName||'';state.arrName=r.arrName||'';derive();fitRoute();refresh();$('.rpanel').hidden=true;$('.routesbtn').setAttribute('aria-expanded','false');toast(`Loaded ${r.name||'route'}`)}
 let rt;function queueRecent(){clearTimeout(rt);rt=setTimeout(()=>{
   const r=mk('',{...state.dep},{...state.arr},state.depName,state.arrName);
   recent=recent.filter(x=>!(same(x.dep,r.dep)&&same(x.arr,r.arr)));recent.unshift(r);recent=recent.slice(0,6);store(KR,recent);renderRoutes()},1500)}
