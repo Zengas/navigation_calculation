@@ -18,7 +18,7 @@ The *Math used* page inside the app lists every formula, with a worked example (
 
 ## Run it
 
-**The app.** Download `NavigationSuite-<version>.exe` from the latest [Release](../../releases) and run it. Nothing to install. It needs Windows 10 or 11 with the Microsoft Edge WebView2 runtime, which Windows 11 includes. Because the file is not code-signed, Windows SmartScreen may ask you to confirm: choose *More info*, then *Run anyway*.
+**The app.** Download `NavigationSuite-v<version>.exe` (for example `NavigationSuite-v2.0.3.exe`) from the latest [Release](../../releases) and run it. Nothing to install. It needs Windows 10 or 11 with the Microsoft Edge WebView2 runtime, which Windows 11 includes. Because the file is not code-signed, Windows SmartScreen may ask you to confirm: choose *More info*, then *Run anyway*.
 
 **From source.** Needs Python 3 (developed and tested on 3.15).
 
@@ -34,7 +34,7 @@ pip install -r requirements-dev.txt
 python build_exe.py
 ```
 
-The result is `dist\NavigationSuite-<version>.exe`, for example `NavigationSuite-2.0.2.exe`. The version number comes from `navsuite/__init__.py` and also appears in the Windows file properties and in the window title.
+The result is `dist\NavigationSuite-v<version>.exe`, for example `NavigationSuite-v2.0.3.exe`. The version number comes from `navsuite/__init__.py` and also appears in the Windows file properties and in the window title.
 
 ## Test
 
